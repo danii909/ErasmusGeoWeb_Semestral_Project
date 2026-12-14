@@ -7,7 +7,6 @@ The system ingests a student's Home University study plan (PDF or manual input),
 > 📄 **GeoWeb Semestral Project Documentation (4 A4 Pages, English):**
 > - Markdown source: [`01_Documentation_and_Demo/GEOWEB_SEMESTRAL_PROJECT_DOCUMENTATION.md`](01_Documentation_and_Demo/GEOWEB_SEMESTRAL_PROJECT_DOCUMENTATION.md)
 > - Printable A4 PDF: [`01_Documentation_and_Demo/GEOWEB_SEMESTRAL_PROJECT_DOCUMENTATION.pdf`](01_Documentation_and_Demo/GEOWEB_SEMESTRAL_PROJECT_DOCUMENTATION.pdf)
-> - Presentation deck & speech: [`erasmus_geoweb_presentation.html`](erasmus_geoweb_presentation.html) · [`speech_en.md`](speech_en.md)
 
 ---
 
