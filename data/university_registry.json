@@ -1,0 +1,1029 @@
+{
+  "unibo": {
+    "university_name": "University of Bologna",
+    "aliases": [
+      "bologna",
+      "unibo",
+      "universita di bologna",
+      "università di bologna",
+      "university of bologna"
+    ],
+    "country": "Italy",
+    "official_domain": "unibo.it",
+    "catalog_portal_url": "https://www.unibo.it/en/study/course-units-transferable-skills-moocs/course-unit-catalogue/course-unit/2026/518516",
+    "syllabus_url_patterns": [
+      "https://www.unibo.it/*"
+    ],
+    "credit_terminology": [
+      "CFU",
+      "crediti",
+      "credits"
+    ],
+    "syllabus_keywords": [
+      "insegnamento",
+      "programma",
+      "obiettivi formativi",
+      "syllabus"
+    ],
+    "catalog_search_prefix": "www.unibo.it"
+  },
+  "zcu": {
+    "university_name": "University of West Bohemia in Pilsen",
+    "aliases": [
+      "west bohemia",
+      "pilsen",
+      "plzen",
+      "zcu",
+      "uwb",
+      "západočeská univerzita v plzni",
+      "university of west bohemia in pilsen"
+    ],
+    "country": "Czech Republic",
+    "official_domain": "zcu.cz",
+    "catalog_portal_url": "https://portal.zcu.cz/ects/fakulty/FAV/KIV/ACG?lang=en",
+    "syllabus_url_patterns": [
+      "https://portal.zcu.cz/*"
+    ],
+    "credit_terminology": [
+      "ECTS",
+      "kredity",
+      "credits"
+    ],
+    "syllabus_keywords": [
+      "sylabus",
+      "predmet",
+      "anotace",
+      "learning outcomes"
+    ],
+    "catalog_search_prefix": "portal.zcu.cz"
+  },
+  "polimi": {
+    "university_name": "Politecnico di Milano",
+    "aliases": [
+      "polimi",
+      "politecnico di milano",
+      "polytechnic university of milan"
+    ],
+    "country": "Italy",
+    "official_domain": "polimi.it",
+    "catalog_portal_url": "https://www.polimi.it/corsi/offerta-formativa",
+    "syllabus_url_patterns": [
+      "https://www4.ceda.polimi.it/manifesti/manifesti/controller/ricerche/RicercaInsegnamentiPub.do*",
+      "https://www4.ceda.polimi.it/manifesti/manifesti/controller/schede/SchedaInsegnamentoPub.do*"
+    ],
+    "credit_terminology": [
+      "CFU",
+      "credits"
+    ],
+    "syllabus_keywords": [
+      "insegnamento",
+      "docente",
+      "CFU",
+      "programma",
+      "learning outcomes"
+    ],
+    "catalog_search_prefix": "polimi.it"
+  },
+  "unimi": {
+    "university_name": "Università degli Studi di Milano",
+    "aliases": [
+      "unimi",
+      "statale di milano",
+      "universita degli studi di milano",
+      "university of milan"
+    ],
+    "country": "Italy",
+    "official_domain": "unimi.it",
+    "catalog_portal_url": "https://www.unimi.it/it/corsi/corsi-di-laurea",
+    "syllabus_url_patterns": [
+      "https://www.unimi.it/it/corsi/insegnamenti/*"
+    ],
+    "credit_terminology": [
+      "CFU",
+      "credits"
+    ],
+    "syllabus_keywords": [
+      "insegnamento",
+      "programma",
+      "CFU",
+      "docente"
+    ],
+    "catalog_search_prefix": "unimi.it"
+  },
+  "unipd": {
+    "university_name": "Università degli Studi di Padova",
+    "aliases": [
+      "padova",
+      "padua",
+      "unipd",
+      "universita di padova"
+    ],
+    "country": "Italy",
+    "official_domain": "unipd.it",
+    "catalog_portal_url": "https://didattica.unipd.it/",
+    "syllabus_url_patterns": [
+      "https://didattica.unipd.it/off/*"
+    ],
+    "credit_terminology": [
+      "CFU",
+      "credits"
+    ],
+    "syllabus_keywords": [
+      "insegnamento",
+      "programma",
+      "CFU",
+      "docente"
+    ],
+    "catalog_search_prefix": "didattica.unipd.it"
+  },
+  "unipi": {
+    "university_name": "Università di Pisa",
+    "aliases": [
+      "pisa",
+      "unipi",
+      "universita di pisa",
+      "university of pisa"
+    ],
+    "country": "Italy",
+    "official_domain": "unipi.it",
+    "catalog_portal_url": "https://esami.unipi.it/programmi/",
+    "syllabus_url_patterns": [
+      "https://esami.unipi.it/programmi/*",
+      "https://www.unipi.it/insegnamenti/*"
+    ],
+    "credit_terminology": [
+      "CFU",
+      "credits"
+    ],
+    "syllabus_keywords": [
+      "insegnamento",
+      "programma d'esame",
+      "CFU",
+      "docente"
+    ],
+    "catalog_search_prefix": "esami.unipi.it/programmi/"
+  },
+  "unito": {
+    "university_name": "Università degli Studi di Torino",
+    "aliases": [
+      "torino",
+      "turin",
+      "unito",
+      "universita di torino"
+    ],
+    "country": "Italy",
+    "official_domain": "unito.it",
+    "catalog_portal_url": "https://www.unito.it/didattica/insegnamenti",
+    "syllabus_url_patterns": [
+      "https://*.unito.it/do/corsi.pl/Show?_id=*",
+      "https://www.unito.it/didattica/insegnamenti/*"
+    ],
+    "credit_terminology": [
+      "CFU",
+      "credits"
+    ],
+    "syllabus_keywords": [
+      "insegnamento",
+      "programma",
+      "CFU",
+      "docente"
+    ],
+    "catalog_search_prefix": "unito.it"
+  },
+  "polito": {
+    "university_name": "Politecnico di Torino",
+    "aliases": [
+      "polito",
+      "politecnico di torino",
+      "polytechnic university of turin"
+    ],
+    "country": "Italy",
+    "official_domain": "polito.it",
+    "catalog_portal_url": "https://didattica.polito.it/guida/",
+    "syllabus_url_patterns": [
+      "https://didattica.polito.it/pls/portal30/sviluppo.guide.visualizza?*",
+      "https://didattica.polito.it/guida/*"
+    ],
+    "credit_terminology": [
+      "CFU",
+      "credits"
+    ],
+    "syllabus_keywords": [
+      "insegnamento",
+      "scheda insegnamento",
+      "CFU",
+      "docente"
+    ],
+    "catalog_search_prefix": "didattica.polito.it"
+  },
+  "uniroma1": {
+    "university_name": "Sapienza Università di Roma",
+    "aliases": [
+      "sapienza",
+      "roma 1",
+      "uniroma1",
+      "universita di roma la sapienza",
+      "sapienza university of rome",
+      "sapienza di roma",
+      "sapienza università di roma"
+    ],
+    "country": "Italy",
+    "official_domain": "uniroma1.it",
+    "catalog_portal_url": "https://corsidilaurea.uniroma1.it/en/course/33508/attendance/lesson/nlp",
+    "syllabus_url_patterns": [
+      "https://corsidilaurea.uniroma1.it/*"
+    ],
+    "credit_terminology": [
+      "CFU",
+      "crediti",
+      "credits"
+    ],
+    "syllabus_keywords": [
+      "insegnamento",
+      "programma",
+      "obiettivi formativi",
+      "syllabus"
+    ],
+    "catalog_search_prefix": "corsidilaurea.uniroma1.it"
+  },
+  "tum": {
+    "university_name": "Technical University of Munich",
+    "aliases": [
+      "munich",
+      "tum",
+      "tu munich",
+      "technische universität münchen"
+    ],
+    "country": "Germany",
+    "official_domain": "tum.de",
+    "catalog_portal_url": "https://campus.tum.de/tumonline/webnav.ini",
+    "syllabus_url_patterns": [
+      "https://campus.tum.de/tumonline/*",
+      "https://www.cit.tum.de/*"
+    ],
+    "credit_terminology": [
+      "ECTS",
+      "credits",
+      "CP",
+      "Leistungspunkte"
+    ],
+    "syllabus_keywords": [
+      "modulhandbuch",
+      "module description",
+      "learning outcomes",
+      "ECTS"
+    ],
+    "catalog_search_prefix": "tum.de"
+  },
+  "cvut": {
+    "university_name": "Czech Technical University in Prague",
+    "aliases": [
+      "prague",
+      "ctu",
+      "cvut",
+      "české vysoké učení technické v praze"
+    ],
+    "country": "Czech Republic",
+    "official_domain": "cvut.cz",
+    "catalog_portal_url": "https://fel.cvut.cz/en/education/courses",
+    "syllabus_url_patterns": [
+      "https://fel.cvut.cz/en/education/courses/*",
+      "https://fit.cvut.cz/en/studies/courses/*",
+      "https://bk.cvut.cz/*"
+    ],
+    "credit_terminology": [
+      "ECTS",
+      "credits",
+      "kredity"
+    ],
+    "syllabus_keywords": [
+      "syllabus",
+      "course description",
+      "learning outcomes",
+      "ECTS"
+    ],
+    "catalog_search_prefix": "cvut.cz"
+  },
+  "eth": {
+    "university_name": "ETH Zurich",
+    "aliases": [
+      "zurich",
+      "eth",
+      "ethz",
+      "eth zurich",
+      "eidgenössische technische hochschule zürich"
+    ],
+    "country": "Switzerland",
+    "official_domain": "ethz.ch",
+    "catalog_portal_url": "https://www.vvz.ethz.ch/",
+    "syllabus_url_patterns": [
+      "https://www.vvz.ethz.ch/Vorlesungsverzeichnis/*",
+      "https://vvz.ethz.ch/*"
+    ],
+    "credit_terminology": [
+      "ECTS",
+      "credits",
+      "KP",
+      "Kreditpunkte"
+    ],
+    "syllabus_keywords": [
+      "learning objectives",
+      "syllabus",
+      "course catalogue",
+      "ECTS"
+    ],
+    "catalog_search_prefix": "vvz.ethz.ch"
+  },
+  "kuleuven": {
+    "university_name": "KU Leuven",
+    "aliases": [
+      "leuven",
+      "kuleuven",
+      "katholieke universiteit leuven"
+    ],
+    "country": "Belgium",
+    "official_domain": "kuleuven.be",
+    "catalog_portal_url": "https://onderwijsaanbod.kuleuven.be/opleidingen/e/",
+    "syllabus_url_patterns": [
+      "https://onderwijsaanbod.kuleuven.be/syllabi/e/*",
+      "https://onderwijsaanbod.kuleuven.be/*"
+    ],
+    "credit_terminology": [
+      "ECTS",
+      "credits",
+      "studiepunten"
+    ],
+    "syllabus_keywords": [
+      "course description",
+      "learning outcomes",
+      "competences",
+      "ECTS"
+    ],
+    "catalog_search_prefix": "onderwijsaanbod.kuleuven.be"
+  },
+  "upv": {
+    "university_name": "Universitat Politècnica de València",
+    "aliases": [
+      "valencia",
+      "upv",
+      "polytechnic university of valencia"
+    ],
+    "country": "Spain",
+    "official_domain": "upv.es",
+    "catalog_portal_url": "https://www.upv.es/titulaciones/",
+    "syllabus_url_patterns": [
+      "https://www.upv.es/pls/oep-fupv-ow/*",
+      "https://www.upv.es/titulaciones/*"
+    ],
+    "credit_terminology": [
+      "ECTS",
+      "creditos",
+      "créditos"
+    ],
+    "syllabus_keywords": [
+      "guia docente",
+      "asignatura",
+      "resultados de aprendizaje",
+      "ECTS"
+    ],
+    "catalog_search_prefix": "upv.es"
+  },
+  "unipa": {
+    "university_name": "Università degli Studi di Palermo",
+    "aliases": [
+      "unipa",
+      "palermo",
+      "università di palermo",
+      "universita di palermo"
+    ],
+    "country": "Italy",
+    "official_domain": "unipa.it",
+    "catalog_portal_url": "https://www.unipa.it/offerta-formativa/",
+    "syllabus_url_patterns": [
+      "https://www.unipa.it/*"
+    ],
+    "credit_terminology": [
+      "CFU",
+      "credits",
+      "crediti"
+    ],
+    "syllabus_keywords": [
+      "syllabus",
+      "programma",
+      "obiettivi formativi",
+      "insegnamento"
+    ],
+    "catalog_search_prefix": "unipa.it"
+  },
+  "unict": {
+    "university_name": "Università degli Studi di Catania",
+    "aliases": [
+      "unict",
+      "catania",
+      "università di catania",
+      "università degli studi di catania",
+      "university of catania"
+    ],
+    "country": "Italy",
+    "official_domain": "unict.it",
+    "catalog_portal_url": "https://unict.it",
+    "syllabus_url_patterns": [
+      "https://unict.it/*"
+    ],
+    "credit_terminology": [
+      "CFU",
+      "crediti",
+      "credits"
+    ],
+    "syllabus_keywords": [
+      "insegnamento",
+      "programma",
+      "obiettivi formativi",
+      "syllabus"
+    ],
+    "catalog_search_prefix": "unict.it"
+  },
+  "unime": {
+    "university_name": "Università degli Studi di Messina",
+    "aliases": [
+      "università degli studi di messina",
+      "messina",
+      "unime"
+    ],
+    "country": "Italy",
+    "official_domain": "unime.it",
+    "catalog_portal_url": "https://www.unime.it/didattica/servizi-e-agevolazioni/servizi-digitali/course-catalogue",
+    "syllabus_url_patterns": [
+      "https://www.unime.it/didattica/*"
+    ],
+    "credit_terminology": [
+      "CFU",
+      "credits",
+      "crediti"
+    ],
+    "syllabus_keywords": [
+      "syllabus",
+      "programma",
+      "learning outcomes",
+      "insegnamento"
+    ],
+    "catalog_search_prefix": "unime.it"
+  },
+  "unina": {
+    "university_name": "Università degli Studi di Napoli Federico II",
+    "aliases": [
+      "unina",
+      "napoli",
+      "federico ii",
+      "università degli studi di napoli federico ii"
+    ],
+    "country": "Italy",
+    "official_domain": "unina.it",
+    "catalog_portal_url": "https://www.docenti.unina.it/",
+    "syllabus_url_patterns": [
+      "https://*.unina.it/*"
+    ],
+    "credit_terminology": [
+      "CFU",
+      "credits",
+      "crediti"
+    ],
+    "syllabus_keywords": [
+      "syllabus",
+      "programma",
+      "learning outcomes",
+      "insegnamento"
+    ],
+    "catalog_search_prefix": "unina.it"
+  },
+  "uniroma3": {
+    "university_name": "Università degli Studi Roma Tre",
+    "aliases": [
+      "roma tre",
+      "uniroma3",
+      "universita roma tre"
+    ],
+    "country": "Italy",
+    "official_domain": "uniroma3.it",
+    "catalog_portal_url": "https://www.uniroma3.it/didattica/",
+    "syllabus_url_patterns": [
+      "https://*.uniroma3.it/*"
+    ],
+    "credit_terminology": [
+      "CFU",
+      "credits",
+      "crediti"
+    ],
+    "syllabus_keywords": [
+      "syllabus",
+      "programma",
+      "learning outcomes",
+      "insegnamento"
+    ],
+    "catalog_search_prefix": "uniroma3.it"
+  },
+  "cuni": {
+    "university_name": "Charles University",
+    "aliases": [
+      "charles",
+      "cuni",
+      "charles university",
+      "universita di praga",
+      "univerzita karlova"
+    ],
+    "country": "Czech Republic",
+    "official_domain": "cuni.cz",
+    "catalog_portal_url": "https://is.cuni.cz/studium/eng/predmety/",
+    "syllabus_url_patterns": [
+      "https://is.cuni.cz/studium/*"
+    ],
+    "credit_terminology": [
+      "ECTS",
+      "kredity",
+      "credits"
+    ],
+    "syllabus_keywords": [
+      "syllabus",
+      "course contents",
+      "learning outcomes",
+      "predmet",
+      "anotace"
+    ],
+    "catalog_search_prefix": "is.cuni.cz"
+  },
+  "uw": {
+    "university_name": "University of Warsaw",
+    "aliases": [
+      "warsaw",
+      "uw",
+      "university of warsaw",
+      "università di varsavia",
+      "uniwersytet warszawski"
+    ],
+    "country": "Poland",
+    "official_domain": "uw.edu.pl",
+    "catalog_portal_url": "https://usosweb.uw.edu.pl/",
+    "syllabus_url_patterns": [
+      "https://usosweb.uw.edu.pl/*"
+    ],
+    "credit_terminology": [
+      "ECTS",
+      "credits",
+      "punkty ECTS"
+    ],
+    "syllabus_keywords": [
+      "syllabus",
+      "course description",
+      "learning outcomes",
+      "sylabus",
+      "przedmiot"
+    ],
+    "catalog_search_prefix": "usosweb.uw.edu.pl"
+  },
+  "unige": {
+    "university_name": "Università degli Studi di Genova",
+    "aliases": [
+      "genova",
+      "genoa",
+      "unige",
+      "università degli studi di genova"
+    ],
+    "country": "Italy",
+    "official_domain": "unige.it",
+    "catalog_portal_url": "https://corsi.unige.it/",
+    "syllabus_url_patterns": [
+      "https://*.unige.it/*"
+    ],
+    "credit_terminology": [
+      "CFU",
+      "credits",
+      "crediti"
+    ],
+    "syllabus_keywords": [
+      "syllabus",
+      "programma",
+      "learning outcomes",
+      "insegnamento"
+    ],
+    "catalog_search_prefix": "unige.it"
+  },
+  "rwth-aachen": {
+    "university_name": "RWTH Aachen University",
+    "aliases": [
+      "rwth",
+      "aachen",
+      "rwth aachen",
+      "rwth aachen university"
+    ],
+    "country": "Germany",
+    "official_domain": "rwth-aachen.de",
+    "catalog_portal_url": "https://online.rwth-aachen.de/",
+    "syllabus_url_patterns": [
+      "https://online.rwth-aachen.de/*",
+      "https://*.rwth-aachen.de/*"
+    ],
+    "credit_terminology": [
+      "ECTS",
+      "CP",
+      "Leistungspunkte",
+      "credits"
+    ],
+    "syllabus_keywords": [
+      "syllabus",
+      "modulhandbuch",
+      "module description",
+      "learning outcomes"
+    ],
+    "catalog_search_prefix": "rwth-aachen.de"
+  },
+  "unifi": {
+    "university_name": "Università degli Studi di Firenze",
+    "aliases": [
+      "firenze",
+      "florence",
+      "unifi",
+      "università di firenze"
+    ],
+    "country": "Italy",
+    "official_domain": "unifi.it",
+    "catalog_portal_url": "https://www.unifi.it/it/studiare/corsi-di-laurea-e-offerta-formativa",
+    "syllabus_url_patterns": [
+      "https://*.unifi.it/*"
+    ],
+    "credit_terminology": [
+      "CFU",
+      "credits",
+      "crediti"
+    ],
+    "syllabus_keywords": [
+      "syllabus",
+      "programma",
+      "learning outcomes",
+      "insegnamento"
+    ],
+    "catalog_search_prefix": "unifi.it"
+  },
+  "upc": {
+    "university_name": "Universitat Politècnica de Catalunya",
+    "aliases": [
+      "upc",
+      "barcelona",
+      "universitat politècnica de catalunya",
+      "barcelonatech"
+    ],
+    "country": "Spain",
+    "official_domain": "upc.edu",
+    "catalog_portal_url": "https://www.upc.edu/en/bachelors-and-masters-degrees",
+    "syllabus_url_patterns": [
+      "https://*.upc.edu/*"
+    ],
+    "credit_terminology": [
+      "ECTS",
+      "créditos",
+      "credits"
+    ],
+    "syllabus_keywords": [
+      "syllabus",
+      "guia docent",
+      "assignatura",
+      "learning outcomes"
+    ],
+    "catalog_search_prefix": "upc.edu"
+  },
+  "unipr": {
+    "university_name": "Università degli Studi di Parma",
+    "aliases": [
+      "parma",
+      "unipr",
+      "università di parma",
+      "university of parma"
+    ],
+    "country": "Italy",
+    "official_domain": "unipr.it",
+    "catalog_portal_url": "https://corsi.unipr.it/",
+    "syllabus_url_patterns": [
+      "https://corsi.unipr.it/*"
+    ],
+    "credit_terminology": [
+      "CFU",
+      "credits",
+      "crediti"
+    ],
+    "syllabus_keywords": [
+      "syllabus",
+      "programma",
+      "learning outcomes",
+      "insegnamento"
+    ],
+    "catalog_search_prefix": "unipr.it"
+  },
+  "up": {
+    "university_name": "University of Porto",
+    "aliases": [
+      "porto",
+      "uporto",
+      "up",
+      "feup",
+      "fcup",
+      "university of porto",
+      "università di porto",
+      "universita di porto",
+      "universidade do porto"
+    ],
+    "country": "Portugal",
+    "official_domain": "up.pt",
+    "catalog_portal_url": "https://sigarra.up.pt/feup/en/ucurr_geral.ficha_uc_view?pv_ocorrencia_id=539635",
+    "syllabus_url_patterns": [
+      "https://sigarra.up.pt/*"
+    ],
+    "credit_terminology": [
+      "ECTS",
+      "créditos",
+      "credits"
+    ],
+    "syllabus_keywords": [
+      "ficha de unidade curricular",
+      "unidade curricular",
+      "conteúdos programáticos",
+      "programa",
+      "syllabus"
+    ],
+    "catalog_search_prefix": "sigarra.up.pt"
+  },
+  "ulisboa": {
+    "university_name": "Universidade de Lisboa",
+    "aliases": [
+      "lisboa",
+      "lisbon",
+      "lisbona",
+      "ulisboa",
+      "ist",
+      "tecnico lisboa",
+      "instituto superior tecnico",
+      "universidade de lisboa",
+      "university of lisbon",
+      "università di lisbona"
+    ],
+    "country": "Portugal",
+    "official_domain": "ulisboa.pt",
+    "catalog_portal_url": "https://fenix.tecnico.ulisboa.pt/",
+    "syllabus_url_patterns": [
+      "https://fenix.tecnico.ulisboa.pt/disciplinas/*",
+      "https://*.ulisboa.pt/*"
+    ],
+    "credit_terminology": [
+      "ECTS",
+      "créditos",
+      "credits"
+    ],
+    "syllabus_keywords": [
+      "ficha de unidade curricular",
+      "unidade curricular",
+      "programa",
+      "objetivos",
+      "conteúdos programáticos",
+      "syllabus",
+      "ECTS"
+    ],
+    "catalog_search_prefix": "ulisboa.pt"
+  },
+  "istanbul": {
+    "university_name": "Istanbul University",
+    "aliases": [
+      "istanbul",
+      "istanbul university",
+      "university of istanbul",
+      "università di istanbul",
+      "istanbul universitesi"
+    ],
+    "country": "Turkey",
+    "official_domain": "istanbul.edu.tr",
+    "catalog_portal_url": "https://ebs.istanbul.edu.tr/",
+    "syllabus_url_patterns": [
+      "https://ebs.istanbul.edu.tr/*"
+    ],
+    "credit_terminology": [
+      "ECTS",
+      "AKTS",
+      "credits"
+    ],
+    "syllabus_keywords": [
+      "izlence",
+      "ders izlencesi",
+      "müfredat",
+      "learning outcomes",
+      "syllabus",
+      "AKTS",
+      "ECTS"
+    ],
+    "catalog_search_prefix": "ebs.istanbul.edu.tr"
+  },
+  "tu-berlin": {
+    "university_name": "Technical University of Berlin",
+    "aliases": [
+      "tu berlin",
+      "berlin",
+      "tu-berlin",
+      "technische universität berlin"
+    ],
+    "country": "Germany",
+    "official_domain": "tu-berlin.de",
+    "catalog_portal_url": "https://moseskonto.tu-berlin.de/moses/modultransfersystem/bolognamodule/suchen.html",
+    "syllabus_url_patterns": [
+      "https://moseskonto.tu-berlin.de/*",
+      "https://*.tu-berlin.de/*"
+    ],
+    "credit_terminology": [
+      "ECTS",
+      "LP",
+      "Leistungspunkte",
+      "credits"
+    ],
+    "syllabus_keywords": [
+      "modulbeschreibung",
+      "module description",
+      "learning outcomes",
+      "ECTS"
+    ],
+    "catalog_search_prefix": "tu-berlin.de"
+  },
+  "tuwien": {
+    "university_name": "TU Wien",
+    "aliases": [
+      "vienna",
+      "tu wien",
+      "tuwien",
+      "vienna university of technology"
+    ],
+    "country": "Austria",
+    "official_domain": "tuwien.at",
+    "catalog_portal_url": "https://tiss.tuwien.ac.at/curriculum/studyCodes.xhtml",
+    "syllabus_url_patterns": [
+      "https://tiss.tuwien.ac.at/*",
+      "https://*.tuwien.at/*"
+    ],
+    "credit_terminology": [
+      "ECTS",
+      "credits"
+    ],
+    "syllabus_keywords": [
+      "lehrveranstaltung",
+      "course contents",
+      "learning outcomes",
+      "ECTS"
+    ],
+    "catalog_search_prefix": "tiss.tuwien.ac.at"
+  },
+  "tudelft": {
+    "university_name": "Delft University of Technology",
+    "aliases": [
+      "delft",
+      "tudelft",
+      "tu delft"
+    ],
+    "country": "Netherlands",
+    "official_domain": "tudelft.nl",
+    "catalog_portal_url": "https://studiegids.tudelft.nl/",
+    "syllabus_url_patterns": [
+      "https://studiegids.tudelft.nl/*"
+    ],
+    "credit_terminology": [
+      "ECTS",
+      "EC",
+      "credits"
+    ],
+    "syllabus_keywords": [
+      "course description",
+      "learning outcomes",
+      "study guide",
+      "ECTS"
+    ],
+    "catalog_search_prefix": "studiegids.tudelft.nl"
+  },
+  "tue": {
+    "university_name": "Eindhoven University of Technology",
+    "aliases": [
+      "eindhoven",
+      "tue",
+      "tu/e"
+    ],
+    "country": "Netherlands",
+    "official_domain": "tue.nl",
+    "catalog_portal_url": "https://studiegids.tue.nl/",
+    "syllabus_url_patterns": [
+      "https://*.tue.nl/*"
+    ],
+    "credit_terminology": [
+      "ECTS",
+      "credits"
+    ],
+    "syllabus_keywords": [
+      "course description",
+      "learning outcomes",
+      "ECTS"
+    ],
+    "catalog_search_prefix": "tue.nl"
+  },
+  "aalto": {
+    "university_name": "Aalto University",
+    "aliases": [
+      "aalto",
+      "aalto university"
+    ],
+    "country": "Finland",
+    "official_domain": "aalto.fi",
+    "catalog_portal_url": "https://sisu.aalto.fi/",
+    "syllabus_url_patterns": [
+      "https://*.aalto.fi/*"
+    ],
+    "credit_terminology": [
+      "ECTS",
+      "op",
+      "credits"
+    ],
+    "syllabus_keywords": [
+      "course description",
+      "learning outcomes",
+      "syllabus",
+      "ECTS"
+    ],
+    "catalog_search_prefix": "aalto.fi"
+  },
+  "upm": {
+    "university_name": "Universidad Politécnica de Madrid",
+    "aliases": [
+      "madrid",
+      "upm",
+      "universidad politecnica de madrid"
+    ],
+    "country": "Spain",
+    "official_domain": "upm.es",
+    "catalog_portal_url": "https://www.upm.es/Estudiantes/Estudios_Titulaciones",
+    "syllabus_url_patterns": [
+      "https://*.upm.es/*"
+    ],
+    "credit_terminology": [
+      "ECTS",
+      "créditos",
+      "credits"
+    ],
+    "syllabus_keywords": [
+      "guía de aprendizaje",
+      "asignatura",
+      "resultados de aprendizaje",
+      "ECTS"
+    ],
+    "catalog_search_prefix": "upm.es"
+  },
+  "uc": {
+    "university_name": "University of Coimbra",
+    "aliases": [
+      "university of coimbra",
+      "coimbra",
+      "universidade de coimbra"
+    ],
+    "country": "Portugal",
+    "official_domain": "uc.pt",
+    "catalog_portal_url": "https://apps.uc.pt/courses/EN/programme/5041/2025-2026",
+    "syllabus_url_patterns": [
+      "https://apps.uc.pt/*"
+    ],
+    "credit_terminology": [
+      "ECTS",
+      "créditos",
+      "credits"
+    ],
+    "syllabus_keywords": [
+      "ficha de unidade curricular",
+      "unidade curricular",
+      "conteúdos programáticos",
+      "programa",
+      "syllabus"
+    ],
+    "catalog_search_prefix": "apps.uc.pt"
+  },
+  "ugent": {
+    "university_name": "Ghent University",
+    "aliases": [
+      "ghent university"
+    ],
+    "country": "Belgium",
+    "official_domain": "ugent.be",
+    "catalog_portal_url": "https://studiekiezer.ugent.be/",
+    "syllabus_url_patterns": [
+      "https://studiekiezer.ugent.be/*"
+    ],
+    "credit_terminology": [
+      "ECTS",
+      "studiepunten",
+      "credits"
+    ],
+    "syllabus_keywords": [
+      "course description",
+      "learning outcomes",
+      "competences",
+      "syllabus"
+    ],
+    "catalog_search_prefix": "studiekiezer.ugent.be"
+  }
+}

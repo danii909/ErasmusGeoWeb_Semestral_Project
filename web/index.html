@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Erasmus Automated Syllabus Correlation System</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css?v=16" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════════
+       HEADER / TOPBAR
+  ══════════════════════════════════════════════════ -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-logo">
+          <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="16" cy="16" r="14" fill="url(#logoGrad)"/>
+            <path d="M9 16 Q16 8 23 16 Q16 24 9 16Z" fill="white" opacity="0.9"/>
+            <defs>
+              <linearGradient id="logoGrad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#6366f1"/>
+                <stop offset="1" stop-color="#06b6d4"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">Erasmus Automated Syllabus Correlation System</span>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button id="btn-toggle-settings" class="btn btn-secondary" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/></svg>
+          AI &amp; Matching Setup
+        </button>
+        <a class="btn btn-ghost" href="/docs" target="_blank">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          REST API
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════════════════════
+       SETTINGS DRAWER
+  ══════════════════════════════════════════════════ -->
+  <section id="settings-drawer" class="settings-drawer hidden">
+    <div class="drawer-backdrop">
+      <div class="drawer-inner container">
+        <div class="drawer-header">
+          <span class="drawer-title">AI &amp; Matching Setup</span>
+          <button id="btn-close-settings" class="btn-icon" type="button" onclick="document.getElementById('settings-drawer').classList.add('hidden')">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+        <div class="settings-grid">
+          <div class="setting-group">
+            <div class="setting-group-header">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/></svg>
+              AI Provider &amp; Models
+            </div>
+            <label>AI Provider
+              <select id="cfg-provider">
+                <option value="openai">OpenAI (GPT + Web Search)</option>
+                <option value="gemini">Google Gemini (AI Studio)</option>
+                <option value="ollama">Local LLM (Ollama)</option>
+              </select>
+            </label>
+            <label id="lbl-api-key">API Key <span id="key-status-pill" class="pill-small"></span>
+              <input id="cfg-api-key" type="password" placeholder="Leave blank to use server .env key" />
+            </label>
+            <label id="lbl-ollama-url" class="hidden">Ollama Base URL
+              <input id="cfg-ollama-url" type="text" value="http://localhost:11434/v1" />
+            </label>
+            <div class="two-cols">
+              <label>Chat Model
+                <input id="cfg-chat-model" type="text" placeholder="e.g. gpt-4.1-mini" />
+              </label>
+              <label>Embedding Model
+                <input id="cfg-embedding-model" type="text" placeholder="e.g. text-embedding-3-small" />
+              </label>
+            </div>
+            <label>Tavily API Key (Optional) <span id="tavily-status-pill" class="pill-small"></span>
+              <input id="cfg-tavily-key" type="password" placeholder="Optional" />
+            </label>
+          </div>
+
+          <div class="setting-group">
+            <div class="setting-group-header">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              Credit &amp; Academic Matching
+            </div>
+            <div class="two-cols">
+              <label>ECTS Tolerance (±)
+                <input id="cfg-ects-tol" type="number" min="0" max="20" value="9" />
+              </label>
+              <label>Max Host Bundle Size
+                <select id="cfg-max-combo">
+                  <option value="1">1 — Direct 1-to-1</option>
+                  <option value="2" selected>2 — Allow 2× Bundles</option>
+                  <option value="3">3 — Allow up to 3× Bundles</option>
+                </select>
+              </label>
+            </div>
+            <div class="two-cols">
+              <label>Alternatives per Course (Top-K)
+                <input id="cfg-top-k" type="number" min="1" max="5" value="3" />
+              </label>
+              <label>Green Match Threshold (%)
+                <input id="cfg-green-thresh" type="number" min="50" max="90" value="75" />
+              </label>
+            </div>
+            <label class="toggle-row">
+              <input id="cfg-llm-rerank" type="checkbox" checked />
+              <span class="toggle-track"><span class="toggle-thumb"></span></span>
+              <span>Stage-2 LLM Academic Reranker (95% LLM / 5% Vector)</span>
+            </label>
+            <label class="toggle-row">
+              <input id="cfg-restrict-domain" type="checkbox" checked />
+              <span class="toggle-track"><span class="toggle-thumb"></span></span>
+              <span>Restrict Web Scraping to Official Domain</span>
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════
+       MAIN SPLIT LAYOUT
+  ══════════════════════════════════════════════════ -->
+  <main class="split-layout">
+
+    <!-- ── LEFT: MAP PANE ─────────────────────────── -->
+    <aside class="map-pane">
+      <div class="map-toolbar">
+        <div class="geocode-bar">
+          <div class="search-input-wrap">
+            <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            <input id="map-search-input" type="text" placeholder="Search any university by name or city…" />
+          </div>
+          <button id="btn-map-search" class="btn btn-primary btn-sm" type="button">Search</button>
+        </div>
+        <div class="map-filters">
+          <label class="toggle-row compact">
+            <input id="filter-cached-only" type="checkbox" />
+            <span class="toggle-track"><span class="toggle-thumb"></span></span>
+            <span>Cached only</span>
+          </label>
+          <select id="filter-country" class="select-pill">
+            <option value="">All Countries</option>
+          </select>
+          <button id="btn-fit-europe" class="btn btn-ghost btn-sm" type="button">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 18 0 9 9 0 0 0-18 0"/><path d="M3.6 9h16.8M3.6 15h16.8M11.5 3a17 17 0 0 0 0 18M12.5 3a17 17 0 0 1 0 18"/></svg>
+            Reset
+          </button>
+        </div>
+      </div>
+
+      <div class="map-wrapper">
+        <div id="geocode-results" class="geocode-results hidden"></div>
+        <div id="erasmus-map"></div>
+        <div id="coord-readout" class="coord-readout">EPSG:4326 · —</div>
+        <div class="map-legend">
+          <div class="legend-title">Cartographic Legend</div>
+          <div class="legend-item"><span class="dot dot-home"></span> Home Institution</div>
+          <div class="legend-item"><span class="dot dot-host"></span> Host Institution</div>
+          <div class="legend-item"><span class="dot dot-cached"></span> Cached Catalog</div>
+          <div class="legend-item"><span class="dot dot-registry"></span> Partner University</div>
+          <div class="legend-sep"></div>
+          <div class="legend-item">
+            <span class="prop-circles"><span class="pc-sm"></span><span class="pc-lg"></span></span>
+            <span>Size &prop; &radic;Cached Courses</span>
+          </div>
+          <div class="legend-sep"></div>
+          <div class="legend-subtitle">Mobility Arc (Width &prop; ECTS)</div>
+          <div class="legend-item"><span class="line-flow line-flow-high"></span> &ge; 75% Equivalence</div>
+          <div class="legend-item"><span class="line-flow line-flow-mid"></span> 40–74% Partial</div>
+          <div class="legend-item"><span class="line-flow line-flow-preview"></span> Preview / &lt; 40%</div>
+        </div>
+      </div>
+
+      <div class="spatial-metadata-bar">
+        <span>Sources: <code>universities.geojson</code> · <code>catalogs/*.json</code> · OSM / CartoDB / OGC WMS · CRS: WGS 84 (EPSG:4326)</span>
+      </div>
+    </aside>
+
+    <!-- ── RIGHT: WORKFLOW PANE ───────────────────── -->
+    <div class="workflow-pane">
+
+      <!-- STEP 1: Study Plan -->
+      <section class="step-card">
+        <div class="step-number">01</div>
+        <div class="step-body">
+          <div class="step-header">
+            <div>
+              <h2 class="step-title">Upload Your Study Plan</h2>
+              <p class="step-desc">Upload your official PDF, load the sample transcript, or add courses manually.</p>
+            </div>
+            <span id="plan-source-badge" class="badge badge-success hidden"></span>
+          </div>
+
+          <div class="step1-row">
+            <div class="upload-zone">
+              <input id="pdf-upload-input" type="file" accept=".pdf" />
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="12" x2="12" y2="18"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+              <span>Drop PDF or click to browse</span>
+            </div>
+            <div class="step1-actions">
+              <button id="btn-upload-pdf" class="btn btn-primary" type="button">Process PDF</button>
+              <button id="btn-load-test" class="btn btn-accent" type="button">Load Sample</button>
+            </div>
+          </div>
+
+          <details class="expander">
+            <summary class="expander-summary">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Add a Home course manually
+            </summary>
+            <div class="expander-body">
+              <div class="three-cols">
+                <label class="span-2">Course Title
+                  <input id="quick-home-title" type="text" placeholder="e.g. Natural Language Processing" />
+                </label>
+                <label>ECTS
+                  <input id="quick-home-ects" type="number" min="1" max="30" value="6" />
+                </label>
+              </div>
+              <label>Syllabus / Learning Outcomes (Optional)
+                <textarea id="quick-home-syl" rows="2" placeholder="Paste topics or learning outcomes…"></textarea>
+              </label>
+              <button id="btn-quick-add-home" class="btn btn-secondary btn-sm" type="button">Add Home Course</button>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- STEP 2: Course Selection -->
+      <section id="step2-section" class="step-card hidden">
+        <div class="step-number">02</div>
+        <div class="step-body">
+          <div class="step-header">
+            <div>
+              <h2 class="step-title">Select Courses for Erasmus Mobility</h2>
+              <p class="step-desc">Choose up to 6 courses you want to validate abroad per run.</p>
+            </div>
+            <div class="inline-actions">
+              <button id="btn-select-all" class="btn btn-ghost btn-sm" type="button">Select Max (6)</button>
+              <button id="btn-deselect-all" class="btn btn-ghost btn-sm" type="button">Deselect All</button>
+              <button id="btn-reset-plan" class="btn btn-ghost btn-sm" type="button">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-5.51"/></svg>
+                Reset
+              </button>
+            </div>
+          </div>
+          <div id="home-courses-grid" class="courses-grid"></div>
+          <div id="selection-summary" class="info-chip"></div>
+        </div>
+      </section>
+
+      <!-- STEP 3: Institutions -->
+      <section id="step3-section" class="step-card">
+        <div class="step-number">03</div>
+        <div class="step-body">
+          <div class="step-header">
+            <div>
+              <h2 class="step-title">Mobility Institutions &amp; Study Field</h2>
+              <p class="step-desc">Click any pin on the map or enter institutions below.</p>
+            </div>
+          </div>
+
+          <div class="two-cols-wide">
+            <!-- HOME -->
+            <div class="institution-panel institution-home">
+              <div class="inst-panel-header">
+                <span class="inst-dot inst-dot-home"></span>
+                <h3>Home Institution</h3>
+              </div>
+              <label>University Name (Optional)
+                <input id="home-uni-input" type="text" placeholder="e.g. Università degli Studi di Catania" />
+              </label>
+              <label>Study Field / Department
+                <input id="home-field-input" type="text" placeholder="e.g. Computer Science / Informatics" />
+              </label>
+              <details class="expander">
+                <summary class="expander-summary">Domain Filter Override</summary>
+                <div class="expander-body">
+                  <label>Home Domain Filter
+                    <input id="home-domain-input" type="text" placeholder="e.g. unict.it" />
+                  </label>
+                </div>
+              </details>
+              <p id="home-status-caption" class="status-caption"></p>
+              <label class="toggle-row">
+                <input id="chk-enrich-home" type="checkbox" checked />
+                <span class="toggle-track"><span class="toggle-thumb"></span></span>
+                <span>Scrape Home Syllabi Online</span>
+              </label>
+              <label class="toggle-row">
+                <input id="chk-refresh-home" type="checkbox" />
+                <span class="toggle-track"><span class="toggle-thumb"></span></span>
+                <span>Re-scrape / Refresh Home Syllabi</span>
+              </label>
+              <details class="expander">
+                <summary class="expander-summary">Edit Home Syllabi</summary>
+                <div class="expander-body">
+                  <label>Select Home Course
+                    <select id="manual-home-select"></select>
+                  </label>
+                  <label>Official Syllabus URL (Optional)
+                    <input id="manual-home-url" type="text" placeholder="https://…" />
+                  </label>
+                  <label>Paste Syllabus / Learning Outcomes
+                    <textarea id="manual-home-text" rows="4" placeholder="Paste topics or learning outcomes…"></textarea>
+                  </label>
+                  <label>Or upload syllabus (.txt, .md, .pdf)
+                    <input id="manual-home-file" type="file" accept=".txt,.md,.pdf" />
+                  </label>
+                  <button id="btn-save-manual-home" class="btn btn-secondary btn-sm" type="button">Save Home Syllabus</button>
+                  <span id="manual-home-feedback" class="feedback-inline"></span>
+                </div>
+              </details>
+            </div>
+
+            <!-- HOST -->
+            <div class="institution-panel institution-host">
+              <div class="inst-panel-header">
+                <span class="inst-dot inst-dot-host"></span>
+                <h3>Host University</h3>
+              </div>
+              <label>University Name
+                <input id="host-uni-input" type="text" placeholder="Click a pin on the map or type a name…" />
+              </label>
+              <label>Target Study Field / Department
+                <input id="host-field-input" type="text" placeholder="e.g. Computer Science / Informatics" />
+              </label>
+              <details class="expander">
+                <summary class="expander-summary">Domain Filter Override</summary>
+                <div class="expander-body">
+                  <label>Host Domain Filter
+                    <input id="host-domain-input" type="text" placeholder="e.g. up.pt, zcu.cz" />
+                  </label>
+                </div>
+              </details>
+              <p id="host-status-caption" class="status-caption"></p>
+              <label class="toggle-row">
+                <input id="chk-refresh-catalog" type="checkbox" />
+                <span class="toggle-track"><span class="toggle-thumb"></span></span>
+                <span>Re-index / Refresh Cached Host Catalog</span>
+              </label>
+              <label id="lbl-manual-host-only" class="toggle-row hidden">
+                <input id="chk-manual-host-only" type="checkbox" />
+                <span class="toggle-track"><span class="toggle-thumb"></span></span>
+                <span>Use ONLY manual Host courses</span>
+              </label>
+              <p id="manual-host-count-caption" class="status-caption hidden"></p>
+              <details class="expander">
+                <summary class="expander-summary">Add / Edit Host Syllabi</summary>
+                <div class="expander-body">
+                  <div class="tabs-bar">
+                    <button id="tab-host-add" class="tab-btn active" type="button">Add Course</button>
+                    <button id="tab-host-edit" class="tab-btn" type="button">Edit Existing</button>
+                  </div>
+                  <div id="pane-host-add">
+                    <div class="three-cols">
+                      <label class="span-2">Host Course Title
+                        <input id="manual-host-title" type="text" placeholder="e.g. Natural Language Processing" />
+                      </label>
+                      <label>ECTS
+                        <input id="manual-host-ects" type="number" min="1" max="30" value="6" />
+                      </label>
+                    </div>
+                    <label>Official Syllabus URL (Optional)
+                      <input id="manual-host-url" type="text" placeholder="https://…" />
+                    </label>
+                    <label>Paste Syllabus / Learning Outcomes
+                      <textarea id="manual-host-text" rows="4" placeholder="Paste topics or learning outcomes…"></textarea>
+                    </label>
+                    <label>Or upload syllabus (.txt, .md, .pdf)
+                      <input id="manual-host-file" type="file" accept=".txt,.md,.pdf" />
+                    </label>
+                    <label class="toggle-row">
+                      <input id="manual-host-save-cat" type="checkbox" checked />
+                      <span class="toggle-track"><span class="toggle-thumb"></span></span>
+                      <span>Save to Local Host Catalog</span>
+                    </label>
+                    <button id="btn-add-manual-host" class="btn btn-secondary btn-sm" type="button">Add Host Course</button>
+                    <span id="manual-host-feedback" class="feedback-inline"></span>
+                  </div>
+                  <div id="pane-host-edit" class="hidden">
+                    <label>Select Existing Host Course
+                      <select id="manual-host-edit-select"></select>
+                    </label>
+                    <label>Syllabus URL (Optional)
+                      <input id="manual-host-edit-url" type="text" placeholder="https://…" />
+                    </label>
+                    <label>Edit Syllabus / Learning Outcomes
+                      <textarea id="manual-host-edit-text" rows="4"></textarea>
+                    </label>
+                    <label>Or replace from file (.txt, .md, .pdf)
+                      <input id="manual-host-edit-file" type="file" accept=".txt,.md,.pdf" />
+                    </label>
+                    <button id="btn-update-manual-host" class="btn btn-secondary btn-sm" type="button">Update Host Syllabus</button>
+                    <span id="manual-host-edit-feedback" class="feedback-inline"></span>
+                  </div>
+                </div>
+              </details>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 4: Run Pipeline -->
+      <section id="step4-section" class="step-card hidden">
+        <div class="step-number">04</div>
+        <div class="step-body">
+          <div class="step-header">
+            <div>
+              <h2 class="step-title">Run Syllabus Correlation</h2>
+              <p class="step-desc">AI-powered pipeline matches your courses against the host catalog.</p>
+            </div>
+          </div>
+          <button id="btn-run-pipeline" class="btn btn-primary btn-block run-btn" type="button">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            Run Syllabus Correlation Pipeline
+          </button>
+          <div id="run-progress-box" class="progress-box hidden">
+            <div class="progress-spinner"></div>
+            <span id="run-progress-text">Running Erasmus AI correlation pipeline…</span>
+          </div>
+          <div id="run-error-box" class="error-banner hidden"></div>
+        </div>
+      </section>
+
+      <!-- STEP 5: Results -->
+      <section id="step5-section" class="step-card hidden">
+        <div class="step-number">05</div>
+        <div class="step-body">
+          <div class="step-header">
+            <div>
+              <h2 class="step-title">Correlation Results &amp; Mobility Overview</h2>
+              <p class="step-desc">AI-matched course equivalences and ECTS overview.</p>
+            </div>
+          </div>
+
+          <div id="metrics-row" class="metrics-row"></div>
+          <div id="plan-warning-box" class="warn-banner hidden"></div>
+          <div id="title-only-advice-box" class="warn-banner hidden"></div>
+
+          <div class="results-toolbar">
+            <div class="search-input-wrap flex-1">
+              <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+              <input id="filter-results-name" type="text" placeholder="Filter by home course name…" />
+            </div>
+            <label class="slider-label">
+              <span>Min similarity</span>
+              <input id="filter-results-sim" type="range" min="0" max="100" value="0" />
+              <strong id="lbl-min-sim" class="slider-val">0%</strong>
+            </label>
+          </div>
+
+          <div id="results-cards-grid" class="results-cards-grid"></div>
+
+          <details class="expander" style="margin-top:20px">
+            <summary class="expander-summary">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              Execution Trace &amp; Catalog Diagnostics
+            </summary>
+            <div class="expander-body">
+              <div style="display:flex;justify-content:flex-end;margin-bottom:8px">
+                <a href="/api/logs/latest" target="_blank" rel="noopener noreferrer" style="font-size:12px;color:var(--accent);text-decoration:none;font-weight:600">📄 Open persistent latest_run.log ↗</a>
+              </div>
+              <pre id="trace-log-pre" class="trace-pre"></pre>
+            </div>
+          </details>
+
+          <div class="export-section">
+            <h3 class="export-title">Export Learning Agreement &amp; Spatial Data</h3>
+            <div class="two-cols" style="margin-bottom:12px">
+              <label>Student Full Name
+                <input id="export-student-name" type="text" placeholder="e.g. Maria Rossi" />
+              </label>
+              <label>Academic Year
+                <input id="export-academic-year" type="text" value="2025/2026" />
+              </label>
+            </div>
+            <div class="export-buttons">
+              <button id="btn-export-pdf" class="btn btn-primary" type="button">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                Learning Agreement (PDF)
+              </button>
+              <button id="btn-export-csv" class="btn btn-secondary" type="button">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
+                Equivalences (CSV)
+              </button>
+              <button id="btn-export-geojson" class="btn btn-secondary" type="button">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>
+                Mobility Corridor (GeoJSON)
+              </button>
+              <button id="btn-export-json" class="btn btn-ghost" type="button">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                Full Report (JSON)
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div><!-- /workflow-pane -->
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="/static/app.js?v=11"></script>
+</body>
+</html>

@@ -1,0 +1,189 @@
+{
+  "student_name": null,
+  "student_id": null,
+  "student_program": "Not specified",
+  "academic_year": null,
+  "total_cfu": 120,
+  "courses": [
+    {
+      "course_name": "Algoritmi e Complessità",
+      "ects": 9,
+      "learning_outcomes": "",
+      "embedding": null,
+      "course_code": "INFO-01/A",
+      "source_page": 1,
+      "source_url": null,
+      "syllabus_source": "not_found"
+    },
+    {
+      "course_name": "Multimedia e Laboratorio",
+      "ects": 9,
+      "learning_outcomes": "",
+      "embedding": null,
+      "course_code": "INFO-01/A",
+      "source_page": 1,
+      "source_url": null,
+      "syllabus_source": "not_found"
+    },
+    {
+      "course_name": "Artificial and Swarm Intelligence",
+      "ects": 6,
+      "learning_outcomes": "",
+      "embedding": null,
+      "course_code": "INFO-01/A",
+      "source_page": 1,
+      "source_url": null,
+      "syllabus_source": "not_found"
+    },
+    {
+      "course_name": "Deep Learning: Core Models and Methods",
+      "ects": 6,
+      "learning_outcomes": "",
+      "embedding": null,
+      "course_code": "INFO-01/A",
+      "source_page": 1,
+      "source_url": null,
+      "syllabus_source": "not_found"
+    },
+    {
+      "course_name": "Ulteriori Attività Formative",
+      "ects": 3,
+      "learning_outcomes": "",
+      "embedding": null,
+      "course_code": null,
+      "source_page": 1,
+      "source_url": null,
+      "syllabus_source": "not_found"
+    },
+    {
+      "course_name": "Ulteriori Conoscenze Linguistiche",
+      "ects": 3,
+      "learning_outcomes": "",
+      "embedding": null,
+      "course_code": null,
+      "source_page": 1,
+      "source_url": null,
+      "syllabus_source": "not_found"
+    },
+    {
+      "course_name": "Blockchain e Cryptocurrencies",
+      "ects": 6,
+      "learning_outcomes": "",
+      "embedding": null,
+      "course_code": "INFO-01/A",
+      "source_page": 1,
+      "source_url": null,
+      "syllabus_source": "not_found"
+    },
+    {
+      "course_name": "Deep Learning: Advanced Models and Methods",
+      "ects": 6,
+      "learning_outcomes": "",
+      "embedding": null,
+      "course_code": "INFO-01/A",
+      "source_page": 1,
+      "source_url": null,
+      "syllabus_source": "not_found"
+    },
+    {
+      "course_name": "Advanced Computer Graphics",
+      "ects": 6,
+      "learning_outcomes": "",
+      "embedding": null,
+      "course_code": "INFO-01/A",
+      "source_page": 1,
+      "source_url": null,
+      "syllabus_source": "not_found"
+    },
+    {
+      "course_name": "Startup di Impresa e Modelli di Business",
+      "ects": 6,
+      "learning_outcomes": "",
+      "embedding": null,
+      "course_code": "SECS-P/08",
+      "source_page": 1,
+      "source_url": null,
+      "syllabus_source": "not_found"
+    },
+    {
+      "course_name": "Heuristics and Metaheuristics for Optimization and Learning",
+      "ects": 6,
+      "learning_outcomes": "",
+      "embedding": null,
+      "course_code": "INFO-01/A",
+      "source_page": 1,
+      "source_url": null,
+      "syllabus_source": "not_found"
+    },
+    {
+      "course_name": "Game Theory",
+      "ects": 6,
+      "learning_outcomes": "",
+      "embedding": null,
+      "course_code": "MATH-02/B",
+      "source_page": 1,
+      "source_url": null,
+      "syllabus_source": "not_found"
+    },
+    {
+      "course_name": "Information Technology Law",
+      "ects": 6,
+      "learning_outcomes": "",
+      "embedding": null,
+      "course_code": "INFO-01",
+      "source_page": 1,
+      "source_url": null,
+      "syllabus_source": "not_found"
+    },
+    {
+      "course_name": "Natural Language Processing",
+      "ects": 6,
+      "learning_outcomes": "",
+      "embedding": null,
+      "course_code": "INFO-01/A",
+      "source_page": 1,
+      "source_url": null,
+      "syllabus_source": "not_found"
+    },
+    {
+      "course_name": "Stages e tirocini",
+      "ects": 6,
+      "learning_outcomes": "",
+      "embedding": null,
+      "course_code": null,
+      "source_page": 1,
+      "source_url": null,
+      "syllabus_source": "not_found"
+    },
+    {
+      "course_name": "Artificial Intelligence for Language Processing",
+      "ects": 6,
+      "learning_outcomes": "",
+      "embedding": null,
+      "course_code": "INFO-01/A",
+      "source_page": 1,
+      "source_url": null,
+      "syllabus_source": "not_found"
+    },
+    {
+      "course_name": "Generative Artificial Intelligence",
+      "ects": 6,
+      "learning_outcomes": "",
+      "embedding": null,
+      "course_code": "INFO-01/A",
+      "source_page": 1,
+      "source_url": null,
+      "syllabus_source": "not_found"
+    },
+    {
+      "course_name": "Prova finale",
+      "ects": 18,
+      "learning_outcomes": "",
+      "embedding": null,
+      "course_code": null,
+      "source_page": 1,
+      "source_url": null,
+      "syllabus_source": "not_found"
+    }
+  ]
+}

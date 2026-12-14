@@ -1,0 +1,103 @@
+{
+  "university_name": "University of West Bohemia in Pilsen",
+  "official_domain": "zcu.cz",
+  "department_or_field": "Computer Science / Informatics",
+  "portal_urls": [
+    "https://portal.zcu.cz/ects/fakulty/FAV/KIV/ACG?lang=en",
+    "https://portal.zcu.cz/ects/fakulty/FAV/KIV/APG?lang=en",
+    "https://portal.zcu.cz/ects/fakulty/FAV/KIV/KPG-E?lang=en",
+    "https://portal.zcu.cz/ects/fakulty/FAV/KIV/ANLP?lang=en",
+    "https://portal.zcu.cz/ects/fakulty/FAV/KIV/NLP-E?lang=en",
+    "https://portal.zcu.cz/ects/fakulty/FAV/KIV/NLSZ?lang=en",
+    "https://portal.zcu.cz/ects/fakulty/FAV/KKY/SZPJ?lang=en",
+    "https://portal.zcu.cz/ects/fakulty/FAV/KIV/UIR-E?lang=en"
+  ],
+  "harvested_at": "2026-12-02T15:31:28.446380+00:00",
+  "source": "openai_web_search",
+  "courses": [
+    {
+      "course_name": "KIV/ACG - Advanced Computer Graphics",
+      "ects": 6,
+      "learning_outcomes": "Knowledge: Student of the course will gain knowledge of advanced methods used in computer graphics, data visualization, 3D game engines; understanding of relevant mathematical background; ability to design and implement programming tools; basic knowledge of working in a team.\n\nSkills: Analyze the given problem in terms of methods of their solution; suggest the use of appropriate methods for solving geometric problems; use of the apparatus of geometric algebra and projective extension of Euclidean space; analysis of computational complexity and stability of numerical solutions.\n\nCompetences: Not specified.\n\nCourse Content: Introduction and AI tools usage; typical problems and methods; mathematical overview; algorithm complexity and robustness; algorithm transformation; data representation; coordinate systems; homogeneous coordinates; affine and projective spaces; principle of duality and applications; geometric transformation in E2 and E3; Plucker and barycentric coordinates; GPU based computational methods; fundamentals of geometric algebra and conformal algebra; geometric transformations of geometric elements in E2 and E3 in the frame of geometric algebra; interpolation of ordered and unordered data sets in Euclidean and non-Euclidean space; application of geometrical algebra and conformal algebra in computer graphics, computer games, data visualization and virtual reality systems; invited talk; final course overview.\n\nTeaching Methods: Lecture supplemented with discussion.\n\nAssessment Methods: Combined exam; oral exam.",
+      "embedding": null,
+      "course_code": "KIV/ACG",
+      "source_url": "https://portal.zcu.cz/ects/fakulty/FAV/KIV/ACG?lang=en",
+      "university": "University of West Bohemia in Pilsen",
+      "status": "success",
+      "status_message": "Live scraped official syllabus from portal.zcu.cz",
+      "syllabus_source": "scraped_live"
+    },
+    {
+      "course_name": "KIV/APG - Algorithms and Computer Graphics",
+      "ects": 6,
+      "learning_outcomes": "Course content includes: Introduction and course organization; human perception of light, colour and other visual information; rules of colour use; geometric entities and algorithms of intersection computation; hierarchical representation; advanced curves and surfaces in computer graphics; ray tracing; representation and visualization of volume data; processing and visualization of point clouds; surface models reconstruction; non-photorealistic visualization; black-and-white and colour printing; invited lecture.\n\nPrerequisites include knowledge to perform basic mathematical derivations and solve problems from linear algebra and mathematical analysis; knowledge of fundamental terms of computer graphics; ability to program applications in an imperative computer language; ability to solve simple geometric problems in E2 and E3; skills to use an integrated debugging environment such as MS Visual Studio or Eclipse; ability to debug more complicated programs.\n\nLearning outcomes:\nKnowledge: to handle mildly advanced algorithms in computer graphics; to be knowledgeable in fundamental ways of visualization of various data types.\nSkills: to implement mildly advanced algorithms in computer graphics; to choose and implement suitable ways of visualization of various data types.\n\nTeaching methods include interactive lectures, self-study of literature, individual study, students' portfolio, practicum, project-based instruction.\n\nAssessment methods include combined exam, project, individual presentation at a seminar, skills demonstration during practicum.\n\nRecommended literature includes works by Alexandre Hardy and Willi-Hans Steeb, Bruce Fraser et al., Philip J. Schneider and David H. Eberly, Robin Stuart Ferguson, Thomas Strothotte and Stefan Schlechtweg, Andrew S. Glassner.",
+      "embedding": null,
+      "course_code": "KIV/APG",
+      "source_url": "https://portal.zcu.cz/ects/fakulty/FAV/KIV/APG?lang=en",
+      "university": "University of West Bohemia in Pilsen",
+      "status": "success",
+      "status_message": "Live scraped official syllabus from portal.zcu.cz",
+      "syllabus_source": "scraped_live"
+    },
+    {
+      "course_name": "KIV/KPG-E - The Beauty of Computer Graphics",
+      "ects": 6,
+      "learning_outcomes": "Course Content Topics: Maze generation, Life and cell automata; Golden rate, tilings, Celtic ornaments; Digital image processing; Recursively defined curves, fractals; IFS and Chaos Game; Julia and Mandelbrot sets; L-systems; Particle systems; Modelling and visualization of natural phenomena; Non-photorealistic visualization; Curves and surfaces in computer graphics; Optical illusions and other entertaining graphics.\n\nPrerequisites: Knowledge to describe a simple geometric object by analytic geometry; ability to create and analyze algorithms; programming skills in common languages such as Java, C, C++, C3, Pascal/Delphi; understanding and implementation of simple algorithms; ability to implement simple graphical programs using internal libraries.\n\nLearning Outcomes:\nKnowledge: Basics of computer graphics; ability to create aesthetically pleasant pictures, especially using fractals.\nSkills: Implement algorithms for simple, aesthetically pleasant pictures using fractals; experiment with simple visualization programs to obtain aesthetically pleasant pictures.\nCompetences: Not specified.\n\nTeaching Methods: Lectures, Practicum, Task-based study method, Self-study of literature, Individual study, Students' portfolio.\n\nAssessment Methods: Written exam, Project, Individual presentation at seminar, Skills demonstration during practicum, Continuous assessment.\n\nRecommended Literature includes works on aperiodic tiling, fractals, cellular automata, graphical object warping and morphing, fractals, cellular automata sensitivity, realistic modeling and rendering of plant ecosystems, digital image processing, particle systems, and animation of clouds.",
+      "embedding": null,
+      "course_code": "KIV/KPG-E",
+      "source_url": "https://portal.zcu.cz/ects/fakulty/FAV/KIV/KPG-E?lang=en",
+      "university": "University of West Bohemia in Pilsen",
+      "status": "success",
+      "status_message": "Live scraped official syllabus from portal.zcu.cz",
+      "syllabus_source": "scraped_live"
+    },
+    {
+      "course_name": "KIV/ANLP - Advanced Natural Language Processing",
+      "ects": 6,
+      "learning_outcomes": "Course content includes: Multi-layer perceptron and Backpropagation; Language models and Word2Vec; Convolutional neural networks; Recurrent neural networks; LSTM, GRU, tagging; Encoder-decoder architecture and machine translation; Attention principle; Transformer architecture; BERT and similar models; Fine-tuning and pre-trained model application; Generative models; Adversarial training in NLP; Deep Learning Frameworks for Text.\n\nLearning outcomes:\nKnowledge: Familiarity with evaluating the success of natural language processing methods; multilingual text processing; basic text summarization methods; principles of natural language processing and text data retrieval.\nSkills: Creating algorithms for automatic evaluation of semantic similarity of words, sentences, and documents; training language models; creating algorithms for sentence parsing; creating machine learning algorithms; creating named entity recognition algorithms; applying machine learning to natural language processing.\n\nAssessment methods include oral exams, tests, and seminar work.\n\nTeaching methods include lectures with discussion, practical applications, e-learning, multimedia supported teaching, one-to-one tutorials, individual study, and practicum.",
+      "embedding": null,
+      "course_code": "KIV/ANLP",
+      "source_url": "https://portal.zcu.cz/ects/fakulty/FAV/KIV/ANLP?lang=en",
+      "university": "University of West Bohemia in Pilsen",
+      "status": "success",
+      "status_message": "Live scraped official syllabus from portal.zcu.cz",
+      "syllabus_source": "scraped_live"
+    },
+    {
+      "course_name": "KIV/NLSZ - Natural Language Processing",
+      "ects": 6,
+      "learning_outcomes": "Knowledge: Passing the state examination confirms that the student has acquired, to a sufficient degree, all important relevant knowledge, skills and competencies, as corresponding to the goals of the given study programme and its specialization.\n\nSkills: Apply the theoretical foundations, methods and models of the area of natural language processing and related disciplines in the analysis and solution of concrete problems. Connect and integrate the knowledge and skills acquired in individual courses.\n\nCompetences: Not specified.\n\nCourse content: Student explains, to the examination board, his/her answer to concrete questions corresponding to the published topics of the state examination, including potential additional questions. The examination in front of the board is directly preceded by a time for written preparation of the answer.\n\nTeaching methods: Self-study of literature.\n\nAssessment methods: Oral exam and written exam.\n\nPrerequisites: Completion of all prerequisite courses as prescribed by the study plan and fulfillment of conditions set forth in the Study and Examination Regulations of the University of West Bohemia.",
+      "embedding": null,
+      "course_code": "KIV/NLSZ",
+      "source_url": "https://portal.zcu.cz/ects/fakulty/FAV/KIV/NLSZ?lang=en",
+      "university": "University of West Bohemia in Pilsen",
+      "status": "success",
+      "status_message": "Live scraped official syllabus from portal.zcu.cz",
+      "syllabus_source": "scraped_live"
+    },
+    {
+      "course_name": "KKY/SZPJ - Automatic Natural Language Processing",
+      "ects": 6,
+      "learning_outcomes": "Course content includes: 1. Introduction and terminology overview; 2-3. Levels of automatic language processing including orthography, morphology, syntax, semantics, and machine translation; 4-5. Language modeling focusing on prediction of the most probable word sequences; 6-7. Part-of-speech tagging; 8-9. Syntactic analysis; 10-11. Machine translation; 12-13. Semantic analysis with representation of sentence meaning as tectogrammatical structures.\n\nPrerequisites include knowledge of basic vector and matrix operations, basic probability theory concepts, and linguistics fundamentals. Skills required include intermediate Python programming, reading and understanding technical texts in Czech and English, and general Python library usage.\n\nLearning outcomes:\nKnowledge: Understanding formal grammar theory, principles of vector document representation, and statistical machine translation.\nSkills: Effective use of Python libraries for natural language processing, implementation of simple finite automata using OpenFST, and application of vector document representation for information retrieval and topic detection.\n\nTeaching methods involve lectures, seminars, individual study, and task-based study.\n\nAssessment methods include combined exams and seminar work.",
+      "embedding": null,
+      "course_code": "KKY/SZPJ",
+      "source_url": "https://portal.zcu.cz/ects/fakulty/FAV/KKY/SZPJ?lang=en",
+      "university": "University of West Bohemia in Pilsen",
+      "status": "success",
+      "status_message": "Live scraped official syllabus from portal.zcu.cz",
+      "syllabus_source": "scraped_live"
+    },
+    {
+      "course_name": "KIV/UIR-E - AI and Pattern Recognition",
+      "ects": 6,
+      "learning_outcomes": "The student obtains after the completion of this subject: - basic knowledge about the artificial intelligence methods, methods of problem solving and recognition or classification methods, - capabilities of effective use of techniques and programming tools for software development with the aim to create specialized software for simulation and solving above mentioned methods, - capabilities to propose simple logic systems and to verify their features, to study the theory of logic systems and the implementation of such systems in specialized programming languages, - capabilities to propose and develop knowledge based systems and procedures for knowledge derivation using standard database systems, - capabilities to apply modern systems for problem solving tasks (evolutionary and genetic algorithms, intelligent agents, modern software development techniques), to realize such systems and verify their properties.",
+      "embedding": null,
+      "course_code": "KIV/UIR-E",
+      "source_url": "https://portal.zcu.cz/ects/fakulty/FAV/KIV/UIR-E?lang=en",
+      "university": "University of West Bohemia in Pilsen",
+      "status": "success",
+      "status_message": "Live scraped official syllabus from portal.zcu.cz",
+      "syllabus_source": "scraped_live"
+    }
+  ]
+}

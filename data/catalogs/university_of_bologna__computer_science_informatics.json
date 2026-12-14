@@ -1,0 +1,55 @@
+{
+  "university_name": "University of Bologna",
+  "official_domain": "unibo.it",
+  "department_or_field": "Computer Science / Informatics",
+  "portal_urls": [
+    "https://www.unibo.it/en/study/course-units-transferable-skills-moocs/course-unit-catalogue/course-unit/2026/518516",
+    "https://www.unibo.it/en/study/course-units-transferable-skills-moocs/course-unit-catalogue/course-unit/2026/385075",
+    "https://www.unibo.it/en/study/course-units-transferable-skills-moocs/course-unit-catalogue/course-unit/2026/517551",
+    "https://www.unibo.it/en/study/course-units-transferable-skills-moocs/course-unit-catalogue/course-unit/2026/518542",
+    "https://www.unibo.it/en/study/course-units-transferable-skills-moocs/course-unit-catalogue/course-unit/2026/530664",
+    "https://www.unibo.it/en/study/course-units-transferable-skills-moocs/course-unit-catalogue/course-unit/2026/543576",
+    "https://www.unibo.it/en/study/course-units-transferable-skills-moocs/course-unit-catalogue/course-unit/2026/532405",
+    "https://www.unibo.it/en/study/course-units-transferable-skills-moocs/course-unit-catalogue/course-unit/2026/520940"
+  ],
+  "harvested_at": "2026-12-09T10:28:40.471337+00:00",
+  "source": "openai_web_search",
+  "courses": [
+    {
+      "course_name": "70090 - Computer Graphics",
+      "ects": 6,
+      "learning_outcomes": "At the end of the course, students will have the basic elements of computer graphics in order to use competently major commercial software to create graphical user interfaces through the use of OpenGL libraries for modeling of free-form curves and surfaces, the creation of interactive tools for the manipulation and rendering of 3D objects.",
+      "embedding": null,
+      "course_code": "70090",
+      "source_url": "https://www.unibo.it/en/study/course-units-transferable-skills-moocs/course-unit-catalogue/course-unit/2026/518516",
+      "university": "University of Bologna",
+      "status": "success",
+      "status_message": "Verified live official syllabus on unibo.it",
+      "syllabus_source": "web_search_verified"
+    },
+    {
+      "course_name": "72953 - Principles Of Computer Graphics M",
+      "ects": 8,
+      "learning_outcomes": "Upon completion of this course, students will have acquired knowledge of basic and advanced techniques for geometry processing and computer graphics, with particular emphasis on modeling and realistic rendering of 3D scenes on the computer.",
+      "embedding": null,
+      "course_code": "72953",
+      "source_url": "https://www.unibo.it/en/study/course-units-transferable-skills-moocs/course-unit-catalogue/course-unit/2026/517551",
+      "university": "University of Bologna",
+      "status": "success",
+      "status_message": "Verified live official syllabus on unibo.it",
+      "syllabus_source": "web_search_verified"
+    },
+    {
+      "course_name": "B5056 - Automatic Processing of Natural Languages (LM)",
+      "ects": 12,
+      "learning_outcomes": "Introduction to NLP, basic corpus linguistics, probability calculus, N-grams and language models, machine learning techniques, evaluation methods in computational linguistics, tokenization, computational phonetics, morphology, syntax, semantics, and applications and case studies.",
+      "embedding": null,
+      "course_code": "B5056",
+      "source_url": "https://www.unibo.it/en/study/course-units-transferable-skills-moocs/course-unit-catalogue/course-unit/2026/520940",
+      "university": "University of Bologna",
+      "status": "success",
+      "status_message": "Catalog candidate on unibo.it",
+      "syllabus_source": "web_search_verified"
+    }
+  ]
+}

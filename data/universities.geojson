@@ -1,0 +1,672 @@
+{
+  "type": "FeatureCollection",
+  "name": "european_partner_universities",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.3526,
+          44.4969
+        ]
+      },
+      "properties": {
+        "id": "unibo",
+        "university_name": "Università di Bologna",
+        "city": "Bologna",
+        "country": "Italy",
+        "country_code": "IT",
+        "official_domain": "unibo.it"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          13.35876,
+          49.7342
+        ]
+      },
+      "properties": {
+        "id": "zcu",
+        "university_name": "University of West Bohemia in Pilsen",
+        "city": "Plzeň",
+        "country": "Česko",
+        "country_code": "CZ",
+        "official_domain": "zcu.cz"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          9.2273,
+          45.4781
+        ]
+      },
+      "properties": {
+        "id": "polimi",
+        "university_name": "Politecnico di Milano",
+        "city": "Milano",
+        "country": "Italy",
+        "country_code": "IT",
+        "official_domain": "polimi.it"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          9.1944,
+          45.4601
+        ]
+      },
+      "properties": {
+        "id": "unimi",
+        "university_name": "Università degli Studi di Milano",
+        "city": "Milano",
+        "country": "Italy",
+        "country_code": "IT",
+        "official_domain": "unimi.it"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.8774,
+          45.4068
+        ]
+      },
+      "properties": {
+        "id": "unipd",
+        "university_name": "Università degli Studi di Padova",
+        "city": "Padova",
+        "country": "Italy",
+        "country_code": "IT",
+        "official_domain": "unipd.it"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.3983,
+          43.7196
+        ]
+      },
+      "properties": {
+        "id": "unipi",
+        "university_name": "Università di Pisa",
+        "city": "Pisa",
+        "country": "Italy",
+        "country_code": "IT",
+        "official_domain": "unipi.it"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          7.6889,
+          45.0695
+        ]
+      },
+      "properties": {
+        "id": "unito",
+        "university_name": "Università degli Studi di Torino",
+        "city": "Torino",
+        "country": "Italy",
+        "country_code": "IT",
+        "official_domain": "unito.it"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          7.6615,
+          45.0623
+        ]
+      },
+      "properties": {
+        "id": "polito",
+        "university_name": "Politecnico di Torino",
+        "city": "Torino",
+        "country": "Italy",
+        "country_code": "IT",
+        "official_domain": "polito.it"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          12.5129,
+          41.9038
+        ]
+      },
+      "properties": {
+        "id": "uniroma1",
+        "university_name": "Sapienza Università di Roma",
+        "city": "Roma",
+        "country": "Italy",
+        "country_code": "IT",
+        "official_domain": "uniroma1.it"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.5681,
+          48.1497
+        ]
+      },
+      "properties": {
+        "id": "tum",
+        "university_name": "Technical University of Munich",
+        "city": "Munich",
+        "country": "Germany",
+        "country_code": "DE",
+        "official_domain": "tum.de"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.3914,
+          50.1029
+        ]
+      },
+      "properties": {
+        "id": "cvut",
+        "university_name": "Czech Technical University in Prague",
+        "city": "Prague",
+        "country": "Czech Republic",
+        "country_code": "CZ",
+        "official_domain": "cvut.cz"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          8.5476,
+          47.3763
+        ]
+      },
+      "properties": {
+        "id": "eth",
+        "university_name": "ETH Zurich",
+        "city": "Zurich",
+        "country": "Switzerland",
+        "country_code": "CH",
+        "official_domain": "ethz.ch"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          4.7005,
+          50.8798
+        ]
+      },
+      "properties": {
+        "id": "kuleuven",
+        "university_name": "KU Leuven",
+        "city": "Leuven",
+        "country": "Belgium",
+        "country_code": "BE",
+        "official_domain": "kuleuven.be"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.3437,
+          39.481
+        ]
+      },
+      "properties": {
+        "id": "upv",
+        "university_name": "Universitat Politècnica de València",
+        "city": "Valencia",
+        "country": "Spain",
+        "country_code": "ES",
+        "official_domain": "upv.es"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          13.3474,
+          38.1036
+        ]
+      },
+      "properties": {
+        "id": "unipa",
+        "university_name": "Università degli Studi di Palermo",
+        "city": "Palermo",
+        "country": "Italy",
+        "country_code": "IT",
+        "official_domain": "unipa.it"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          15.0866,
+          37.5038
+        ]
+      },
+      "properties": {
+        "id": "unict",
+        "university_name": "Università degli Studi di Catania",
+        "city": "Catania",
+        "country": "Italy",
+        "country_code": "IT",
+        "official_domain": "unict.it"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          15.5494,
+          38.1904
+        ]
+      },
+      "properties": {
+        "id": "unime",
+        "university_name": "Università degli Studi di Messina",
+        "city": "Messina",
+        "country": "Italy",
+        "country_code": "IT",
+        "official_domain": "unime.it"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.2576,
+          40.8473
+        ]
+      },
+      "properties": {
+        "id": "unina",
+        "university_name": "Università degli Studi di Napoli Federico II",
+        "city": "Napoli",
+        "country": "Italy",
+        "country_code": "IT",
+        "official_domain": "unina.it"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          12.482,
+          41.8606
+        ]
+      },
+      "properties": {
+        "id": "uniroma3",
+        "university_name": "Università degli Studi Roma Tre",
+        "city": "Roma",
+        "country": "Italy",
+        "country_code": "IT",
+        "official_domain": "uniroma3.it"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.4161,
+          50.0887
+        ]
+      },
+      "properties": {
+        "id": "cuni",
+        "university_name": "Charles University",
+        "city": "Prague",
+        "country": "Czech Republic",
+        "country_code": "CZ",
+        "official_domain": "cuni.cz"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          21.0185,
+          52.24
+        ]
+      },
+      "properties": {
+        "id": "uw",
+        "university_name": "University of Warsaw",
+        "city": "Warsaw",
+        "country": "Poland",
+        "country_code": "PL",
+        "official_domain": "uw.edu.pl"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          8.9261,
+          44.415
+        ]
+      },
+      "properties": {
+        "id": "unige",
+        "university_name": "Università degli Studi di Genova",
+        "city": "Genova",
+        "country": "Italy",
+        "country_code": "IT",
+        "official_domain": "unige.it"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          6.0784,
+          50.778
+        ]
+      },
+      "properties": {
+        "id": "rwth-aachen",
+        "university_name": "RWTH Aachen University",
+        "city": "Aachen",
+        "country": "Germany",
+        "country_code": "DE",
+        "official_domain": "rwth-aachen.de"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.2597,
+          43.7782
+        ]
+      },
+      "properties": {
+        "id": "unifi",
+        "university_name": "Università degli Studi di Firenze",
+        "city": "Firenze",
+        "country": "Italy",
+        "country_code": "IT",
+        "official_domain": "unifi.it"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.1132,
+          41.3894
+        ]
+      },
+      "properties": {
+        "id": "upc",
+        "university_name": "Universitat Politècnica de Catalunya",
+        "city": "Barcelona",
+        "country": "Spain",
+        "country_code": "ES",
+        "official_domain": "upc.edu"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.3282,
+          44.8015
+        ]
+      },
+      "properties": {
+        "id": "unipr",
+        "university_name": "Università degli Studi di Parma",
+        "city": "Parma",
+        "country": "Italy",
+        "country_code": "IT",
+        "official_domain": "unipr.it"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.6157,
+          41.1476
+        ]
+      },
+      "properties": {
+        "id": "up",
+        "university_name": "University of Porto",
+        "city": "Porto",
+        "country": "Portugal",
+        "country_code": "PT",
+        "official_domain": "up.pt"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -9.1583,
+          38.7524
+        ]
+      },
+      "properties": {
+        "id": "ulisboa",
+        "university_name": "Universidade de Lisboa",
+        "city": "Lisboa",
+        "country": "Portugal",
+        "country_code": "PT",
+        "official_domain": "ulisboa.pt"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.964,
+          41.0119
+        ]
+      },
+      "properties": {
+        "id": "istanbul",
+        "university_name": "Istanbul University",
+        "city": "Istanbul",
+        "country": "Turkey",
+        "country_code": "TR",
+        "official_domain": "istanbul.edu.tr"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          13.3269,
+          52.5125
+        ]
+      },
+      "properties": {
+        "id": "tu-berlin",
+        "university_name": "Technical University of Berlin",
+        "city": "Berlin",
+        "country": "Germany",
+        "country_code": "DE",
+        "official_domain": "tu-berlin.de"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          16.3699,
+          48.1987
+        ]
+      },
+      "properties": {
+        "id": "tuwien",
+        "university_name": "TU Wien",
+        "city": "Vienna",
+        "country": "Austria",
+        "country_code": "AT",
+        "official_domain": "tuwien.at"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          4.3736,
+          51.9988
+        ]
+      },
+      "properties": {
+        "id": "tudelft",
+        "university_name": "Delft University of Technology",
+        "city": "Delft",
+        "country": "Netherlands",
+        "country_code": "NL",
+        "official_domain": "tudelft.nl"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.4892,
+          51.448
+        ]
+      },
+      "properties": {
+        "id": "tue",
+        "university_name": "Eindhoven University of Technology",
+        "city": "Eindhoven",
+        "country": "Netherlands",
+        "country_code": "NL",
+        "official_domain": "tue.nl"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          24.8286,
+          60.1865
+        ]
+      },
+      "properties": {
+        "id": "aalto",
+        "university_name": "Aalto University",
+        "city": "Espoo",
+        "country": "Finland",
+        "country_code": "FI",
+        "official_domain": "aalto.fi"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -3.7192,
+          40.4455
+        ]
+      },
+      "properties": {
+        "id": "upm",
+        "university_name": "Universidad Politécnica de Madrid",
+        "city": "Madrid",
+        "country": "Spain",
+        "country_code": "ES",
+        "official_domain": "upm.es"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.4258,
+          40.2074
+        ]
+      },
+      "properties": {
+        "id": "uc",
+        "university_name": "University of Coimbra",
+        "city": "Coimbra",
+        "country": "Portugal",
+        "country_code": "PT",
+        "official_domain": "uc.pt"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          3.7277,
+          51.0466
+        ]
+      },
+      "properties": {
+        "id": "ugent",
+        "university_name": "Ghent University",
+        "city": "Ghent",
+        "country": "Belgium",
+        "country_code": "BE",
+        "official_domain": "ugent.be"
+      }
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "university_name": "Università degli Studi di Catania",
+  "official_domain": "unict.it",
+  "department_or_field": "Belas Artes",
+  "portal_urls": [
+    "https://www.architettura.unict.it/sites/default/files/documenti_consigli_cds/ccl5_140624.pdf#page=9",
+    "https://www.architettura.unict.it/sites/default/files/documenti_consigli_cds/ccl5_140624.pdf#page=59",
+    "https://syllabus.unict.it/insegnamento.php?id=3797",
+    "https://syllabus.unict.it/insegnamento.php?id=3255",
+    "https://syllabus.unict.it/insegnamento.php?id=19540",
+    "https://syllabus.unict.it/insegnamento.php?id=18870"
+  ],
+  "harvested_at": "2026-12-02T17:56:38.433528+00:00",
+  "source": "openai_web_search",
+  "courses": [
+    {
+      "course_name": "FIS/01 - LABORATORIO DI FISICA III",
+      "ects": 9,
+      "learning_outcomes": "The course aims to provide theoretical and practical knowledge of laboratory techniques related to radiation interaction with matter, particle detectors, signal processing, and associated electronics, as well as statistical and numerical methods for data simulation and analysis. Students will learn to perform laboratory measurements using appropriate instrumentation, understand the operation of laboratory equipment, design simple experiments, and carry out numerical and graphical calculations for data interpretation. The course covers fundamentals of simulation techniques and the Monte Carlo method, and the use of the ROOT analysis framework. Students will develop skills to describe and communicate scientific problems, methodologies, results, and interpretations both orally and in writing.\n\nSpecific competencies include inductive and deductive reasoning, schematization of physical phenomena, problem-solving using algebraic, integral, or differential relations, setup and calibration of experimental configurations, statistical data analysis, numerical simulations, and application of scientific methods to describe physical phenomena. Students will gain critical judgment skills to evaluate measurement accuracy, instrument response, calibration, and error analysis. Communication skills include oral and written presentation of scientific topics with appropriate terminology.\n\nThe course includes lectures, practical exercises in the classroom and laboratory, covering topics such as laboratory techniques and instruments (sensors, data acquisition, vacuum technology, radiation measurement), particle detectors (interaction mechanisms, detector types, properties), electronics (signal processing, digital and analog electronics, data acquisition systems), and data analysis and simulation techniques (statistical methods, Monte Carlo simulations, use of ROOT software). Practical laboratory exercises include use of Arduino, electronic modules, ROOT software, and experiments such as photoelectric effect, spectroscopy, radiation detection, and measurement of absorption coefficients.\n\nAssessment involves participation in exercises and laboratory sessions, submission of written solutions, preparation of a written report on a randomly assigned laboratory experiment, and an oral exam covering the report and course topics. Evaluation criteria include knowledge quality, clarity, relevance, ability to connect topics, examples, and problem-solving skills.",
+      "embedding": null,
+      "course_code": "FIS/01",
+      "source_url": "https://syllabus.unict.it/insegnamento.php?id=18870",
+      "university": "Università degli Studi di Catania",
+      "status": "success",
+      "status_message": "Live scraped & verified from syllabus.unict.it",
+      "syllabus_source": "scraped_live"
+    },
+    {
+      "course_name": "DISEGNO DELL'ARCHITETTURA I E LABORATORIO DISEGNO DELL'ARCHITETTURA I",
+      "ects": 6,
+      "learning_outcomes": "The student must understand the principles of orthogonal projections, sections, axonometric projections, and vaulted surfaces. Knowledge of elementary graphic constructions is required. Attendance is mandatory for at least 70% of the hours. Topics include orthogonal projections (general concepts, projections of points, lines, planes, and objects), axonometric projections, orthogonal and axonometric projections of barrel vaults, groin vaults, sail vaults, mirror vaults including object intersections, geometry of roofs (plans, elevations, and sections), representation of vertical connections such as stairs, and scales of representation. Course materials will be provided or projected during lessons. Specific weekly topics cover orthogonal projections and applications, object representation in orthogonal projection and the concept of section, geometry of pitched roofs with plan, elevation, and section tracing, generalities of axonometric projections, simple and compound vaults including barrel, sail, groin, and pavilion vaults, intersection of surfaces, vertical connections (stairs), and scales of representation.",
+      "embedding": null,
+      "course_code": null,
+      "source_url": "https://syllabus.unict.it/insegnamento.php?id=3797",
+      "university": "Università degli Studi di Catania",
+      "status": "success",
+      "status_message": "Live scraped official syllabus from syllabus.unict.it",
+      "syllabus_source": "scraped_live"
+    }
+  ]
+}

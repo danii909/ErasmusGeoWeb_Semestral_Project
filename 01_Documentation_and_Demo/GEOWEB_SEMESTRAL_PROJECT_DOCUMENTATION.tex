@@ -1,0 +1,225 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[english]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[a4paper, top=2.1cm, bottom=2.3cm, left=2.2cm, right=2.2cm, headheight=14pt]{geometry}
+
+\usepackage{graphicx}
+\usepackage[font=small,labelfont=bf,tableposition=top]{caption}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{inconsolata}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage[framemethod=tikz]{mdframed}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{hyperref}
+
+% Dark-theme code/command listing style (aligned with SwarmLab report)
+\definecolor{codegray}{rgb}{0.5, 0.5, 0.5}
+\definecolor{backcolour}{rgb}{0.12, 0.12, 0.12}
+\definecolor{basicblue}{rgb}{0.61, 0.86, 1}
+\definecolor{commentsgreen}{rgb}{0, 0.6, 0}
+
+\lstset{
+    basicstyle=\footnotesize\ttfamily\color{basicblue},
+    backgroundcolor=\color{backcolour},
+    commentstyle=\ttfamily\color{commentsgreen},
+    breaklines=true,
+    showspaces=false,
+    showtabs=false,
+    showstringspaces=false,
+    xleftmargin=6pt,
+    framexleftmargin=6pt,
+    framexrightmargin=6pt,
+    framextopmargin=4pt,
+    framexbottommargin=4pt
+}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    urlcolor=blue!60!black
+}
+
+\setlist[itemize]{leftmargin=1.4em, itemsep=2pt, topsep=3pt}
+\setlist[enumerate]{leftmargin=1.5em, itemsep=3pt, topsep=4pt}
+\emergencystretch=4em
+
+\begin{document}
+
+% ── ACADEMIC HEADER (SwarmLab Minimalist Rule Style) ─────────────────────────
+\begin{center}
+    {\large\textbf{University of West Bohemia in Pilsen (Z\v{C}U)}}\\[0.15cm]
+    {\small Faculty of Applied Sciences, Department of Geomatics}\\[0.25cm]
+    {\normalsize\textbf{Semestral Project Documentation}}\\[0.35cm]
+    \rule{\textwidth}{1.2pt}\\[0.35cm]
+    {\LARGE\bfseries Erasmus Automated Syllabus Correlation System}\\[0.15cm]
+    {\normalsize\textit{3-Tier Web Map Application for Global Academic Mobility}}\\[0.3cm]
+    \rule{\textwidth}{1.2pt}
+\end{center}
+
+\vspace{0.15cm}
+\noindent
+\begin{tabular}{@{}ll@{\hspace{1.8cm}}ll@{}}
+\textbf{Author:} & Daniele Barbagallo & \textbf{Academic Year:} & 2025/2026 \\
+\textbf{Student ID:} & \texttt{A26N0011PI} & \textbf{Course:} & KGM/GW (GeoWeb) \\
+\end{tabular}
+
+\vspace{0.25cm}
+\begin{mdframed}[linewidth=0.6pt, linecolor=black!60, backgroundcolor=black!3, innertopmargin=6pt, innerbottommargin=6pt, innerleftmargin=9pt, innerrightmargin=9pt]
+\small
+\textbf{Note on Deployment \& Demo Video:} The application is not yet publicly deployed online because the underlying syllabus-matching engine relies on paid external LLM and web-search APIs, which are currently being used in local development to finalize non-GeoWeb backend optimizations ahead of the \textit{Thematic Project} deadline. However, all Web GIS and cartographic components (\texttt{web/}, \texttt{web\_api.py}, GeoJSON, OGC WMS, and Nominatim geocoding) are fully operational locally. Should running the AI correlation pipeline be inconvenient without API credentials, a complete \textbf{video demonstration} of the live application is attached alongside this documentation.
+\end{mdframed}
+
+% ── SECTION 1 ────────────────────────────────────────────────────────────────
+\section{Project Context and Problem Statement}
+
+\textsc{Erasmus Automated Syllabus Correlation System} (\textit{ErasmusGeoWeb}) originated within the \textbf{Thematic Project} course as an automated backend engine for Erasmus+ academic mobility planning, handling PDF transcript ingestion, syllabus harvesting, semantic course matching, and ECTS credit optimization. While that core engine solved the text-analysis and credit-balancing problem, it operated purely in a tabular/analytical mode without a spatial interface, standardized geospatial data services, or a decoupled multi-tier web architecture.
+
+Choosing a mobility destination is inherently a \textbf{geospatial decision}: students need to explore partner universities (both across the pre-loaded European/Erasmus+ network and worldwide), see at a glance where verified course catalogs are already available, locate new institutions on demand, and inspect mobility corridors and distances directly on an interactive map.
+
+\textbf{GeoWeb Integration Goal:} This semestral project extends the existing \textit{Thematic Project} engine by designing and implementing a complete \textbf{3-tier Web Map Application (Web GIS)}. It introduces a stateless \textbf{FastAPI REST \& GeoJSON} service layer (\texttt{web\_api.py}) and an interactive \textbf{Leaflet} cartographic client (\texttt{web/}) integrating local RFC~7946 GeoJSON datasets, OGC WMS overlays, XYZ tile services, and OpenStreetMap Nominatim geocoding, turning the standalone correlation logic into a unified, end-to-end Web GIS infrastructure.
+
+% ── SECTION 2 ────────────────────────────────────────────────────────────────
+\section{System Architecture and Technologies Used}
+
+Following the client--server Web GIS design principles established in the GeoWeb curriculum, the system implements a decoupled \textbf{three-tier architecture} where spatial presentation, RESTful application logic, and geospatial/catalog persistence communicate exclusively via standardized HTTP methods and IANA media types (\texttt{application/json}, \texttt{application/geo+json}, \texttt{application/pdf}).
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    node distance=6.5mm and 6mm,
+    tier/.style={draw=black!75, thick, fill=black!2, rounded corners=2pt, text width=15.2cm, align=left, inner sep=6pt, font=\footnotesize},
+    subtier/.style={draw=black!75, thick, fill=black!2, rounded corners=2pt, text width=7.2cm, align=left, inner sep=6pt, font=\footnotesize},
+    arrow/.style={-{Stealth[length=2.3mm]}, thick, black!80}
+]
+\node[tier] (t1) {
+    \textbf{TIER 1: Presentation \& Web GIS Client (\texttt{web/index.html}, \texttt{web/styles.css}, \texttt{web/app.js})}\\
+    $\bullet$ Responsive HTML5/CSS3 split-pane UI (56\% map / 44\% workflow) + Vanilla ES6+ JavaScript\\
+    $\bullet$ \textbf{Leaflet 1.9.4}: proportional circle markers, flow arcs, synchronized legend, scale bar, \texttt{EPSG:4326} readout
+};
+
+\node[tier, below=of t1] (t2) {
+    \textbf{TIER 2: Application \& Spatial REST Server (\texttt{web\_api.py} + \texttt{src/*})}\\
+    $\bullet$ Python 3.11 + \textbf{FastAPI} + Uvicorn ASGI + OpenAPI 3.1 / Swagger UI (\texttt{/docs})\\
+    $\bullet$ Dynamic GeoJSON enrichment, country centroid aggregation, Haversine geodesics \& curved arcs\\
+    $\bullet$ PyMuPDF transcript parser, domain-bounded syllabus harvester, Embeddings + LLM Reranker + Subset-Sum DP
+};
+
+\node[subtier, below=7mm of t2.south west, anchor=north west] (t3a) {
+    \textbf{TIER 3A: File-Based Spatial \& Cache}\\
+    $\bullet$ \texttt{data/universities.geojson} (RFC 7946)\\
+    $\bullet$ \texttt{data/university\_registry.json}\\
+    $\bullet$ \texttt{data/catalogs/*.json} \& \texttt{data/cache/*}
+};
+
+\node[subtier, below=7mm of t2.south east, anchor=north east] (t3b) {
+    \textbf{TIER 3B: Remote OGC \& REST Services}\\
+    $\bullet$ OGC WMS 1.1.1/1.3.0 (Terrestris SRTM30)\\
+    $\bullet$ OSM / Esri Light Gray / OpenTopoMap XYZ\\
+    $\bullet$ OSM Nominatim Geocoder \& LLM APIs
+};
+
+\draw[<->, arrow] (t1.south) -- node[right, font=\scriptsize]{\texttt{HTTP/1.1 REST (JSON \& application/geo+json)}} (t2.north);
+\draw[<->, arrow] (t2.south -| t3a.north) -- node[left, font=\scriptsize]{Local File I/O} (t3a.north);
+\draw[<->, arrow] (t2.south -| t3b.north) -- node[right, font=\scriptsize]{HTTPS / OGC WMS / REST} (t3b.north);
+\end{tikzpicture}
+\caption{Decoupled 3-tier Web GIS architecture.}
+\end{figure}
+
+\subsection{Technology Stack Summary}
+\begin{itemize}
+    \item \textbf{Frontend Web Mapping (\texttt{web/}):} Semantic HTML5, modular CSS3 design system, and dependency-free ES6+ JavaScript powered by the open-source \textbf{Leaflet 1.9.4} library (OSGeo ecosystem).
+    \item \textbf{Backend REST Server (\texttt{web\_api.py}):} \textbf{FastAPI} on \textbf{Uvicorn}, providing strict \textbf{Pydantic v2} JSON Schema validation, stateless REST endpoints, automatic \textbf{OpenAPI 3.1} interactive documentation (\texttt{/docs}), and static asset serving (\texttt{/static}).
+    \item \textbf{Core Processing \& Export (\texttt{src/}):} \textbf{PyMuPDF} for PDF transcript parsing and A4 Learning Agreement PDF generation; \textbf{httpx} and \textbf{BeautifulSoup4} for HTTP verification and DOM sanitization; cosine vector math and bounded Subset-Sum optimization.
+    \item \textbf{Quality Assurance (\texttt{tests/}):} \textbf{Pytest} suite (\texttt{tests/test\_web\_api.py}) validating all GeoJSON endpoints, offline Nominatim fallback, correlation execution, and A4 PDF generation via \texttt{fastapi.testclient}.
+\end{itemize}
+
+% ── SECTION 3 ────────────────────────────────────────────────────────────────
+\section{Spatial Data Sets and Web Service Interoperability}
+
+A core requirement of modern Web GIS mashups is integrating spatial data from multiple independent file and service sources under a consistent Coordinate Reference System (\textbf{WGS 84 / \texttt{EPSG:4326}} for vector interchange, projected on the client into \textbf{Web Mercator / \texttt{EPSG:3857}} for tiled rendering). Table~\ref{tab:spatial} summarizes the six spatial sources combined in the application.
+
+\begin{table}[H]
+\centering
+\caption{Spatial datasets and standardized web services integrated into the mashup.}
+\label{tab:spatial}
+\scriptsize
+\begin{tabularx}{\textwidth}{>{\bfseries}p{2.9cm} p{2.7cm} p{2.8cm} X}
+\toprule
+Spatial Source & Type \& Format & Standard / Protocol & Integration \& Functional Role \\
+\midrule
+Partner Universities & Local Vector File (\texttt{universities.geojson}) & IETF RFC 7946 GeoJSON (\texttt{Point}, \texttt{EPSG:4326}) & Pre-loaded inventory of 37 European/Erasmus+ universities dynamically joined with cached catalogs (\texttt{GET /api/geo/universities.geojson}) and extensible globally. \\
+Country Mobility Aggregations & Dynamic Server Vector Service & RFC 7946 GeoJSON (\texttt{application/geo+json}) & Computes national centroids and aggregates partner counts, cached catalogs, and verified course totals per country (\texttt{GET /api/geo/countries.geojson}). \\
+Terrestris SRTM30 Relief & Remote Raster OGC Web Service & OGC WMS (ISO 19128, \texttt{GetMap}, \texttt{image/png}) & True OGC Web Map Service overlay (\texttt{ows.terrestris.de/osm/service?}, layer \texttt{SRTM30-Colored-Hillshade}) rendered via \texttt{L.tileLayer.wms} for physical terrain relief. \\
+Multi-Theme Basemap Tiles & Remote Tiled Web Services & REST XYZ / TMS (\texttt{image/png}) & Three selectable global basemaps: \textit{OpenStreetMap Standard}, \textit{Esri Light Gray} (thematic backdrop), and \textit{OpenTopoMap} (SRTM contour relief). \\
+OSM Nominatim Geocoder & Hybrid Local + Remote Search API & REST JSON (\texttt{GET /api/geo/geocode}) & Queries local GeoJSON features first and augments them with live global OSM Nominatim results, persisting new \texttt{Point} features via \texttt{POST /api/geo/universities}. \\
+Mobility Flow Corridor & Generated Vector Flow Dataset & RFC 7946 GeoJSON (\texttt{Point} + \texttt{LineString}) & Generated after correlation (\texttt{POST /api/correlate}), encoding Home/Host points, Haversine distance (km), ECTS totals, and a 25-vertex curved arc exportable to QGIS. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ── SECTION 4 ────────────────────────────────────────────────────────────────
+\section{Cartographic Methods and Map Composition}
+
+In accordance with Bertin's visual variables and web cartography principles, the application employs coordinated thematic symbolization rather than generic map pins:
+
+\subsection{Qualitative Point Symbology (Nominal Role Classification)}
+University \texttt{Point} features are rendered as SVG circle markers (\texttt{L.circleMarker}) using \textbf{color hue} to distinguish four states: \textbf{Rose Red} (\texttt{\#f43f5e}) for the active \textit{Home Institution}, \textbf{Amber Gold} (\texttt{\#f59e0b}) for the active \textit{Host Institution}, \textbf{Emerald Teal} (\texttt{\#22d3a5}) for partners with a \textit{locally cached catalog}, and \textbf{Cobalt Blue} (\texttt{\#3b82f6}) for uncached \textit{Partner Universities}.
+
+\subsection{Quantitative Proportional Symbols and Multi-Scale Aggregation}
+To represent catalog richness without continental clutter, marker radius applies \textbf{square-root area scaling} so perceived circle area scales linearly with the number of cached courses $N$:
+\[
+r_{\text{uni}}(N) = \min\!\left(18,\; 7 + 2.1\sqrt{N_{\text{courses}}}\right)\text{ px}, \qquad
+d_{\text{country}}(M) = \min\!\left(44,\; 24 + 5\sqrt{M_{\text{partners}}}\right)\text{ px}
+\]
+At macro scale, toggling \textbf{Country Summary Diagrams} renders national proportional badges (\texttt{<ISO>·<Count>}) centered on each country's partner centroid with interactive summary popups.
+
+\subsection{Origin--Destination Flow Map (Mobility Corridor Diagrams)}
+The backend computes spherical \textbf{Haversine distance} (km) and interpolates a smooth 25-vertex northward-curved geodetic arc (\texttt{LineString}) encoding \textbf{two simultaneous thematic variables}:
+\begin{enumerate}
+    \item \textbf{Proportional Flow Width (Quantitative Volume):} Stroke weight scales with validated Host ECTS ($w = \min(8, \max(3, 2.5 + 0.14 \cdot \text{ECTS}))\text{ px}$), distinguishing single-course exchanges (6~ECTS) from full-semester Learning Agreements (30--36~ECTS).
+    \item \textbf{Chorochromatic Equivalence Classification (Ordered Quality):} Stroke color reflects mean academic similarity: \textbf{Emerald} ($\ge 75\%$), \textbf{Amber} ($40\text{--}74\%$), and \textbf{Cyan} ($< 40\%$) or a \textbf{dashed preview arc} prior to running the AI pipeline.
+\end{enumerate}
+
+\subsection{Map Composition Elements}
+The viewport integrates: (1) a \textbf{synchronized Cartographic Legend} (bottom-right) documenting point colors, proportional circle scaling ($\propto \sqrt{\text{Courses}}$), and flow-arc width/color classes; (2) a \textbf{metric graphic scale bar} (bottom-left); (3) a live \textbf{\texttt{EPSG:4326} cursor coordinate readout} stacked above the scale bar; (4) a dark-themed \textbf{Layer Switcher} (top-right); and (5) a \textbf{Spatial Metadata \& Attribution footer}.
+
+% ── SECTION 5 ────────────────────────────────────────────────────────────────
+\section{Interactive Features and Application Workflow}
+
+The interface adopts a responsive \textbf{split-pane layout} pinning the Web GIS viewport on the left (56\% width on desktop; 420~px stacked header on mobile $< 900\text{ px}$) alongside a progressive \textbf{5-Step Mobility Workflow} on the right:
+\begin{enumerate}
+    \item \textbf{Spatial Search, Filtering \& Map--Form Coupling:} Real-time filtering by \textit{Country} or \textit{Cached only}, one-click \textit{Reset} extent, and a floating \textit{Geocoding} dropdown (\texttt{/api/geo/geocode}) that does not shrink the map. Clicking any marker opens a popup with \textit{Set as Home} / \textit{Set as Host} actions, drawing a provisional dashed corridor and hydrating cached Home syllabi (\texttt{POST /api/study-plan/hydrate-home}).
+    \item \textbf{Study Plan Ingestion \& Course Selection (Steps 01--02):} Upload an official PDF transcript (\texttt{POST /api/study-plan/upload}), load the sample plan (\texttt{POST /api/study-plan/load-test}), or add courses manually (up to 6 courses per run with live ECTS summation).
+    \item \textbf{Symmetrical Syllabus Management (Step 03):} Both Home and Host panels support domain-restricted web scraping as well as manual editing or \texttt{.pdf}/\texttt{.md}/\texttt{.txt} upload (\texttt{POST /api/syllabus/extract-text}) with instant catalog persistence (\texttt{POST /api/catalogs/manual-course}).
+    \item \textbf{Two-Stage Semantic Matching \& Subset-Sum Optimization (Step 04):} Running \texttt{POST /api/correlate} evaluates single modules and $2\times$/$3\times$ credit bundles (via ECTS-weighted vector centroids), applies a Stage-2 LLM Academic Judge (95\% academic equivalence + 5\% cosine similarity), and balances plan-wide credits via Dynamic Programming Subset-Sum ($\pm 9\text{ ECTS}$ default). Upon completion, the map zooms (\texttt{fitBounds}) to the newly rendered mobility corridor and updates the Host marker to emerald.
+    \item \textbf{Interactive Filtering \& Multi-Format Export (Step 05):} KPI cards (including Haversine \textit{Mobility Distance}), live course-name and \textit{Minimum Similarity} slider filters, diagnostic trace logs (\texttt{/api/logs/latest}), and one-click export to \textbf{A4 Learning Agreement (PDF)}, \textbf{Mobility Corridor (GeoJSON)}, \textbf{Equivalences (CSV)}, and \textbf{Full Report (JSON)}.
+\end{enumerate}
+
+% ── SECTION 6 ────────────────────────────────────────────────────────────────
+\section{Deployment, Verification, and Conclusion}
+
+\subsection{Running the Demo Application}
+\begin{lstlisting}[language=bash]
+# 1. Activate environment and install dependencies
+source .venv/bin/activate && pip install -r requirements.txt
+
+# 2. Start GeoWeb server (App: http://127.0.0.1:8000/ | Docs: /docs)
+uvicorn web_api:app --host 127.0.0.1 --port 8000 --reload
+
+# 3. Run offline Web GIS REST & GeoJSON tests
+python -m pytest tests/test_web_api.py -v
+\end{lstlisting}
+
+\subsection{Conclusion}
+By uniting open geospatial standards (\textbf{RFC~7946 GeoJSON}, \textbf{OGC WMS}, \textbf{RESTful Geo-APIs}, \textbf{OSM Nominatim}, and \textbf{Leaflet} thematic cartography) with the \textit{Thematic Project} syllabus correlation and ECTS optimization engine, \textit{ErasmusGeoWeb} delivers a complete, standards-compliant Web Map Application for global academic mobility planning.
+
+\end{document}
