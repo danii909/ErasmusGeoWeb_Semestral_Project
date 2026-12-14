@@ -1,12 +1,13 @@
-# ErasmusGeoWeb — Interactive Mobility Web Map & Automated Syllabus Correlation 🎓🗺️
+# Erasmus Automated Syllabus Correlation System 🎓🗺️
 
-An interactive **3-tier Web Map Application (Leaflet GIS + FastAPI REST + GeoJSON/OGC WMS)** and AI-powered academic credit mobility planner for European **Erasmus+** students.
+An interactive **3-tier Web Map Application (Leaflet GIS + FastAPI REST + RFC 7946 GeoJSON + OGC WMS + OSM Nominatim)** built on top of an AI-powered syllabus correlation engine for global **Erasmus+** academic mobility.
 
-The system ingests a student's Home University study plan (PDF or manual input), allows interactive spatial exploration and global geocoding of partner universities on a **thematic Web GIS map**, discovers and verifies official course syllabi across heterogeneous university portals, computes optimal course equivalences using a **Two-Stage Semantic & LLM Reranking + Bounded Subset-Sum ECTS Optimization Engine**, and visualizes/exports the resulting **Origin–Destination Mobility Corridor** (`RFC 7946 GeoJSON`, official A4 `Learning Agreement PDF`, `CSV`, and `JSON`).
+The system ingests a student's Home University study plan (PDF or manual input), allows interactive spatial exploration and global geocoding of partner universities on a **thematic Web GIS map**, discovers and verifies official course syllabi across international university portals, computes optimal course equivalences using a **Two-Stage Semantic & LLM Reranking + Bounded Subset-Sum ECTS Optimization Engine**, and visualizes/exports the resulting **Origin–Destination Mobility Corridor** (`RFC 7946 GeoJSON`, official A4 `Learning Agreement PDF`, `CSV`, and `JSON`).
 
 > 📄 **GeoWeb Semestral Project Documentation (4 A4 Pages, English):**
-> - Markdown source: [`../01_Documentation/GEOWEB_SEMESTRAL_PROJECT_DOCUMENTATION.md`](../01_Documentation/GEOWEB_SEMESTRAL_PROJECT_DOCUMENTATION.md)
-> - Printable A4 PDF: [`../01_Documentation/GEOWEB_SEMESTRAL_PROJECT_DOCUMENTATION.pdf`](../01_Documentation/GEOWEB_SEMESTRAL_PROJECT_DOCUMENTATION.pdf)
+> - Markdown source: [`01_Documentation_and_Demo/GEOWEB_SEMESTRAL_PROJECT_DOCUMENTATION.md`](01_Documentation_and_Demo/GEOWEB_SEMESTRAL_PROJECT_DOCUMENTATION.md)
+> - Printable A4 PDF: [`01_Documentation_and_Demo/GEOWEB_SEMESTRAL_PROJECT_DOCUMENTATION.pdf`](01_Documentation_and_Demo/GEOWEB_SEMESTRAL_PROJECT_DOCUMENTATION.pdf)
+> - Presentation deck & speech: [`erasmus_geoweb_presentation.html`](erasmus_geoweb_presentation.html) · [`speech_en.md`](speech_en.md)
 
 ---
 
@@ -50,7 +51,7 @@ flowchart TD
 ## 🗺️ Web GIS & Cartographic Features (`KGM/GW`)
 
 - **Multi-Source Spatial Data Mashup (`EPSG:4326` / `EPSG:3857`):**
-  - **File-Based Vector Dataset:** [`data/universities.geojson`](data/universities.geojson) (37 pre-loaded European/Erasmus+ partner universities, extensible globally) dynamically enriched at runtime with cached syllabus statistics (`GET /api/geo/universities.geojson`).
+  - **File-Based Vector Dataset:** [`data/universities.geojson`](data/universities.geojson) (pre-loaded global partner universities, dynamically extensible via live geocoding) enriched at runtime with cached syllabus statistics (`GET /api/geo/universities.geojson`).
   - **National Aggregation Layer:** Server-computed country centroids and proportional summary badges (`GET /api/geo/countries.geojson`).
   - **Standard OGC WMS Overlay:** Live `SRTM30-Colored-Hillshade` relief raster layer served via OGC Web Map Service (`https://ows.terrestris.de/osm/service?`).
   - **Multi-Theme Tile Services (XYZ):** OpenStreetMap Standard, Esri Light Gray (thematic base), and OpenTopoMap (contour relief).
@@ -58,7 +59,7 @@ flowchart TD
 - **Thematic Cartographic Methods:**
   - **Nominal Color Classification:** Distinct visual hues for *Home Institution* (`#f43f5e`), *Host Institution* (`#f59e0b`), *Cached Catalog* (`#22d3a5`), and *Partner University* (`#3b82f6`).
   - **Proportional Point Symbols:** Marker radius scaled by square root of cached courses ($r = \min(18, 7 + 2.1\sqrt{N})$) plus country-level proportional badges.
-  - **Bivariate Origin–Destination Flow Arcs:** Geodetic curved `LineString` corridors with **stroke width proportional to validated ECTS** and **color classified by average syllabus equivalence** ($\ge 75\%$ emerald, $40\text{--}74\%$ amber, $< 40\%$ cyan / dashed preview), annotated with Haversine distance in km.
+  - **Bivariate Origin–Destination Flow Arcs:** Cartographic curved `LineString` corridors (25-point arc in `web_api.py`) with **stroke width proportional to validated ECTS** and **color classified by average syllabus equivalence** ($\ge 75\%$ green, $40\text{--}74\%$ orange, $< 40\%$ blue / dashed preview), annotated with spherical **Haversine** distance in km.
   - **Complete Map Composition:** Synchronized cartographic legend, metric graphic scale bar, live `EPSG:4326` cursor coordinate readout, dark-mode layer switcher, and spatial provenance bar.
 
 ---
@@ -79,36 +80,39 @@ Top vector candidates are re-scored in Stage 2 by a structured **LLM Academic Ju
 ## 📂 Project Directory Structure
 
 ```text
-TP3/
-├── web/                          # Tier 1: Leaflet Web GIS Frontend
-│   ├── index.html                # Split-pane Web Map & 5-step workflow markup
-│   ├── styles.css                # Dark glassmorphism UI & cartographic legend styles
-│   └── app.js                    # Leaflet layers, OGC WMS, geocoding & REST client
-├── web_api.py                    # Tier 2: FastAPI REST & GeoJSON Web Server
-├── app.py                        # Alternative Streamlit dashboard sharing src/
-├── cli.py                        # Command-line runner
-├── data/                         # Tier 3: Geospatial & Catalog Persistence
-│   ├── universities.geojson      # RFC 7946 European partner university points
-│   ├── university_registry.json  # Domain, portal & credit terminology metadata
-│   ├── catalogs/                 # Cached verified university course catalogs (*.json)
-│   └── cache/                    # Embeddings, parsed PDF plans & Home syllabi cache
-├── docs/
+ErasmusGeoWeb_KGM-GW_A26N0011PI/
+├── web/                                   # Tier 1: Leaflet Web GIS Frontend
+│   ├── index.html                         # Split-pane Web Map & 5-step workflow markup
+│   ├── styles.css                         # Dark UI & cartographic legend styles
+│   └── app.js                             # Leaflet layers, OGC WMS, geocoding & REST client
+├── web_api.py                             # Tier 2: FastAPI REST & GeoJSON Web Server
+├── app.py                                 # Companion Streamlit dashboard sharing src/
+├── erasmus_geoweb_presentation.html       # KGM/GW Interactive HTML Presentation (9 slides)
+├── speech_en.md / script.md / script_it.md# Presentation speeches & speaker scripts
+├── data/                                  # Tier 3: Geospatial & Catalog Persistence
+│   ├── universities.geojson               # RFC 7946 partner university points (WGS 84)
+│   ├── university_registry.json           # Domain, portal & credit terminology metadata
+│   ├── catalogs/                          # Cached verified university course catalogs (*.json)
+│   └── cache/                             # Embeddings, parsed PDF plans & Home syllabi cache
+├── 01_Documentation_and_Demo/
 │   ├── GEOWEB_SEMESTRAL_PROJECT_DOCUMENTATION.md   # 4-page English GeoWeb report
 │   ├── GEOWEB_SEMESTRAL_PROJECT_DOCUMENTATION.pdf  # Printable A4 PDF submission
-│   └── ARCHITECTURE_LLM_VS_SCRAPING.md             # Hybrid AI vs. BFS crawler study
-├── src/                          # Shared Core Pipeline Modules
-│   ├── models.py                 # Pydantic v2 schemas
-│   ├── config.py                 # Provider & pipeline configuration
-│   ├── ingestion.py              # PDF parsing & Home cache hydration
-│   ├── catalog_harvester.py      # Targeted syllabus discovery & catalog caching
-│   ├── scraper.py                # HTTP verification, DOM cleaning & extraction
-│   ├── frontier_crawler.py       # Opt-in Selenium/httpx BFS domain crawler
-│   ├── embeddings.py             # Dense embeddings, cosine math & centroids
-│   ├── matcher.py                # Stage-2 LLM reranker & Subset-Sum DP solver
-│   ├── pipeline.py               # Unified 4-step correlation orchestrator
-│   └── exporter.py               # Official A4 Learning Agreement PDF generator
-└── tests/                        # Automated Unit & FastAPI Integration Suite
-    └── test_web_api.py           # GeoJSON, geocoding, correlation & PDF API tests
+│   └── GEOWEB_SEMESTRAL_PROJECT_DOCUMENTATION.tex  # LaTeX source
+├── src/                                   # Shared Thematic Project Core Pipeline
+│   ├── models.py                          # Pydantic v2 schemas
+│   ├── config.py                          # Provider & pipeline configuration
+│   ├── ingestion.py                       # PDF parsing & Home cache hydration
+│   ├── catalog_harvester.py               # Targeted syllabus discovery & catalog caching
+│   ├── scraper.py                         # HTTP verification, DOM cleaning & extraction
+│   ├── frontier_crawler.py                # Opt-in Selenium/httpx BFS domain crawler
+│   ├── embeddings.py                      # Dense embeddings, cosine math & centroids
+│   ├── matcher.py                         # Stage-2 LLM reranker & Subset-Sum DP solver
+│   ├── pipeline.py                        # Unified 4-step correlation orchestrator
+│   ├── registry.py                        # Institution/domain resolution helpers
+│   ├── sample_data.py                     # Sample transcript & mock fixture data
+│   └── exporter.py                        # Official A4 Learning Agreement PDF generator
+└── tests/                                 # Automated Unit & FastAPI Integration Suite
+    └── test_web_api.py                    # GeoJSON, geocoding, correlation & PDF API tests
 ```
 
 ---
